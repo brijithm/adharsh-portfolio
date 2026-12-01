@@ -1,0 +1,346 @@
+.media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0c0c0c;
+  --hue: 198;
+  /* Hover zoom via CSS transform — no JS, no layout thrash.
+     The containing track/gallery overflows hidden so out-of-bounds zoom is clipped cleanly.
+     transition matched to the gallery hover transitions for a consistent feel. */
+  transition: transform 0.45s cubic-bezier(0.25, 0.1, 0.1, 1), border-color 0.3s;
+}
+/* Archive items get hover zoom without shifting their siblings */
+.arc-video:hover .media { transform: scale(1.045); border-color: rgba(255, 255, 255, 0.18); }
+.media[data-aspect='9:16'] { aspect-ratio: 9 / 16; }
+.media[data-aspect='1:1'] { aspect-ratio: 1 / 1; }
+
+.media video, .media img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+
+/* Sideways 9:16 exports rotated 90° anti-clockwise into crisp 16:9 widescreen */
+.media[data-aspect='16:9'][data-rotate='-90'] video {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: 56.25%;
+  height: 177.7778%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  transform-origin: center center;
+  object-fit: cover;
+}
+
+.media__modal-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 10px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.88) 100%);
+}
+
+.media__modal-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(12, 14, 18, 0.78);
+  color: #ffffff;
+  cursor: pointer;
+  flex: none;
+  transition: background 0.18s, border-color 0.18s;
+}
+
+.media__modal-btn:hover {
+  background: #1C546D;
+  border-color: #257193;
+}
+
+.media__modal-scrub {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.media__modal-fill {
+  height: 100%;
+  background: #1C546D;
+  border-radius: 999px;
+}
+
+.media__modal-tc {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.86);
+  white-space: nowrap;
+}
+
+.media__art {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 90% at 15% 5%, hsl(var(--hue) 45% 20% / 0.9), transparent 60%),
+    radial-gradient(90% 80% at 95% 100%, hsl(calc(var(--hue) + 20) 50% 14% / 0.9), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
+    linear-gradient(160deg, #161616, #080808);
+}
+
+.media__play {
+  position: absolute; left: 50%; top: 50%; width: 34px; height: 34px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.media__play::after {
+  content: ''; position: absolute; left: 13px; top: 10px;
+  border-left: 10px solid var(--text); border-top: 7px solid transparent; border-bottom: 7px solid transparent;
+}
+
+.media__tag, .media__title, .media__time {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+.media__tag { top: 8px; left: 8px; color: var(--text-2); }
+.media__title { left: 8px; bottom: 8px; max-width: 70%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.media__time { right: 8px; bottom: 8px; }
+
+.media--clickable {
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.1, 1), border-color 0.25s, box-shadow 0.25s;
+}
+
+.media--clickable:hover {
+  border-color: rgba(28, 84, 109, 0.6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 14px rgba(28, 84, 109, 0.25);
+}
+
+/* ==========================================================================
+   Cinematic Video Modal (.vmodal)
+   ========================================================================== */
+.vmodal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 32px);
+  box-sizing: border-box;
+}
+
+.vmodal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: vmodal-fade-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.vmodal__dialog {
+  position: relative;
+  z-index: 1;
+  background: #09080e;
+  border: 1px solid rgba(28, 84, 109, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 24px rgba(28, 84, 109, 0.2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: vmodal-scale-up 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.vmodal__dialog--169 {
+  width: min(92vw, 920px);
+}
+
+.vmodal__dialog--916 {
+  width: min(85vw, 410px);
+}
+
+@keyframes vmodal-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes vmodal-scale-up {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.vmodal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(14, 12, 18, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vmodal__info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.vmodal__tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--primary);
+  background: rgba(28, 84, 109, 0.2);
+  border: 1px solid rgba(28, 84, 109, 0.45);
+  border-radius: 4px;
+  padding: 1px 6px;
+  flex: none;
+}
+
+.vmodal__category {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  flex: none;
+}
+
+.vmodal__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vmodal__close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.18s;
+  flex: none;
+}
+
+.vmodal__close:hover {
+  background: rgba(28, 84, 109, 0.35);
+  border-color: #1C546D;
+  color: #ffffff;
+}
+
+.vmodal__player-wrap {
+  width: 100%;
+  position: relative;
+  background: #000000;
+}
+
+.vmodal__media {
+  border-radius: 0;
+  border: none;
+}
+
+.vmodal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: rgba(14, 12, 18, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vmodal__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.vmodal__duration {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.vmodal__desc {
+  max-width: 40ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vmodal__stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vmodal__stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.vmodal__like-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.vmodal__like-btn:hover {
+  background: rgba(28, 84, 109, 0.25);
+  border-color: #1C546D;
+  color: #ffffff;
+}
+
+.vmodal__like-btn.is-liked {
+  background: rgba(28, 84, 109, 0.35);
+  border-color: #1C546D;
+  color: #ffffff;
+}

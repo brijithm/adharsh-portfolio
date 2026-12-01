@@ -1,0 +1,188 @@
+/* Editing-island navbar (remaining pages): slim island timeline + side folder strip + drag layer.
+   Deliberately low-contrast: folder colours are muted (--m) and only the current page shows more of its colour. */
+
+/* muted colour per folder; the current / lit ones carry a little more of their hue */
+.isl__clip, .isl__stack, .fold-row, .flyer { --m: color-mix(in srgb, var(--c) 36%, #787878); }
+.isl__clip[data-active='true'], .isl__stack[data-active='true'], .fold-row[data-current='true'], .fold-row[data-lit='true'], .flyer { --m: color-mix(in srgb, var(--c) 58%, #787878); }
+
+/* ---- Old-TV Film Overlay (active only while site auto-play is running) ----
+   Fixed full-viewport canvas, pointer-events:none.
+   Above page content (z-index <= 30), below .fp (49), .isl (50), .wprog (60) and .drag (70). */
+.film-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* ---- Island (slim). Position / size / radius / opacity are written by the engine: it grows out of the hero navbar as you scroll. ---- */
+.isl {
+  position: fixed; left: 0; top: 0; z-index: 50; box-sizing: border-box; overflow: hidden;
+  display: flex; align-items: center; gap: 10px; padding: 0 8px 0 12px;
+  width: min(620px, calc(100% - 2 * var(--page-pad))); height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px;
+  background: linear-gradient(180deg, rgba(24, 24, 26, 0.78), rgba(10, 10, 12, 0.86));
+  -webkit-backdrop-filter: blur(18px) saturate(1.1); backdrop-filter: blur(18px) saturate(1.1);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  visibility: hidden; opacity: 0; pointer-events: none;
+  /* will-change removed: the engine writes inline styles via direct DOM, adding will-change here
+     forces a premature compositing layer for the entire blur region during the morph. */
+}
+.isl[data-visible='true'] { pointer-events: auto; }
+.isl-ghost { /* same final geometry as the island; only ever measured */
+  position: fixed; top: 12px; left: 0; right: 0; margin-inline: auto; z-index: -1; visibility: hidden; pointer-events: none;
+  width: min(620px, calc(100% - 2 * var(--page-pad))); height: 44px;
+}
+.isl::before { /* soft reflection */
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(112deg, rgba(255, 255, 255, 0.05), transparent 30%);
+}
+/* contents fade in as the shape settles (--morph is the scroll-scrubbed morph, 0 -> 1) */
+.isl__time, .isl__div, .isl__ruler, .isl__playhead { opacity: clamp(0, calc((var(--morph, 1) - 0.5) / 0.3), 1); }
+.isl__ctl { opacity: clamp(0, calc((var(--morph, 1) - 0.55) / 0.3), 1); transform: translateX(calc((1 - clamp(0, calc((var(--morph, 1) - 0.55) / 0.3), 1)) * 16px)); }
+.isl__time { flex: none; min-width: 32px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.03em; color: var(--text-2); }
+.isl__div { flex: none; width: 1px; height: 18px; background: rgba(255, 255, 255, 0.12); }
+
+/* timeline */
+.isl__tl { position: relative; flex: 1; min-width: 0; height: 100%; }
+.isl__ruler {
+  position: absolute; left: 0; right: 0; top: 6px; height: 7px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0 1px, transparent 1px 60px) bottom / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 12px) bottom / 100% 3px no-repeat;
+}
+.isl__track { position: absolute; left: 0; right: 0; top: 15px; height: 22px; }
+.isl__clip {
+  position: absolute; top: 0; bottom: 0; left: calc(var(--l) + 1px); width: calc(var(--w) - 2px);
+  box-sizing: border-box; border-radius: 5px; overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--m) 70%, white);
+  transition: box-shadow 0.4s ease, filter 0.4s ease;
+  /* the container pops out of the navbar: staggered by --i, reaching full scale (1.0) across all 6 clips before morph finishes */
+  --p: clamp(0, calc((var(--morph, 1) - 0.5 - var(--i, 0) * 0.04) / 0.26), 1);
+  transform: scale(calc(0.55 + 0.45 * var(--p) + 0.07 * sin(calc(var(--p) * 3.1416)))); transform-origin: 50% 50%; opacity: var(--p);
+}
+.isl__clip[data-active='true'] { box-shadow: 0 0 0 1px color-mix(in srgb, var(--m) 75%, white), 0 0 10px -3px var(--m); }
+.isl__clip[data-phase='placed'] { animation: clip-land 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes stack-in { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
+@keyframes clip-land { 0% { filter: brightness(1.7); } 100% { filter: none; } }
+.isl__clip[data-phase='flying'] { border: 1px dashed rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.025); box-shadow: none; } /* reserved slot */
+.isl__clip[data-phase='flying'] .cface { visibility: hidden; }
+.isl__stack { position: absolute; box-sizing: border-box; overflow: hidden; border-radius: 5px; animation: stack-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; border: 1px solid color-mix(in srgb, var(--m) 70%, white); box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5); transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease; }
+.isl__stack[data-active='true'] { box-shadow: 0 0 0 1px color-mix(in srgb, var(--m) 75%, white), 0 0 10px -3px var(--m); }
+.isl__playhead {
+  position: absolute; top: 2px; bottom: 3px; z-index: 4; width: 2px; margin-left: -1px; pointer-events: none;
+  background: #1C546D; box-shadow: 0 0 6px rgba(28, 84, 109, 0.65); will-change: left;
+}
+.isl__playhead::before { content: ''; position: absolute; top: 0; left: -4px; border: 5px solid transparent; border-top: 6px solid #1C546D; border-bottom: 0; }
+
+/* controls */
+.isl__ctl { flex: none; display: flex; align-items: center; gap: 1px; padding: 2px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.03); }
+.isl__btn {
+  display: grid; place-items: center; width: 26px; height: 22px; border-radius: 999px; cursor: pointer;
+  color: var(--text-2); background: transparent; border: 1px solid transparent;
+  transform: scale(calc(1 - 0.16 * var(--press, 0)));
+  transition: background 0.25s, border-color 0.25s, box-shadow 0.25s, color 0.25s;
+}
+.isl__btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.22); }
+.isl__btn[data-on='true'] { color: var(--text); background: rgba(28, 84, 109, 0.35); border-color: #1C546D; }
+.isl__btn[data-role='play'] { /* the scripted click: --press is written by the engine while the cursor presses it */
+  box-shadow: 0 0 calc(14px * var(--press, 0)) rgba(255, 255, 255, calc(0.4 * var(--press, 0))), inset 0 0 0 calc(2px * var(--press, 0)) rgba(255, 255, 255, calc(0.4 * var(--press, 0)));
+  background: color-mix(in srgb, var(--accent) calc(50% * var(--press, 0)), transparent);
+}
+.isl__btn[data-role='play'][data-on='true'] { background: rgba(28, 84, 109, 0.35); }
+.isl__btn--speed { width: auto; padding: 0 7px; font-family: var(--font-mono); font-size: 9px; }
+.isl__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---- Folder strip: floating glassmorphic secondary navigation dock ---- */
+.fp {
+  position: fixed; top: 72px; right: 28px; z-index: 49; width: 148px; padding: 6px;
+  border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(18, 18, 22, 0.72);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  opacity: clamp(0, calc((var(--morph, 0) - 0.4) / 0.3), 1);
+  transform: translateX(calc((1 - clamp(0, calc((var(--morph, 0) - 0.4) / 0.4), 1)) * 105%));
+  pointer-events: none; visibility: hidden;
+}
+.fp[data-visible='true'] { pointer-events: auto; visibility: visible; }
+.fp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; position: relative; z-index: 1; }
+
+/* Sliding Glass Active Indicator Pill */
+.fold-glass-pill {
+  position: absolute; left: 6px; right: 6px; top: 6px; height: 28px;
+  border-radius: 9px; pointer-events: none; z-index: 0;
+  background: linear-gradient(135deg, rgba(28, 84, 109, 0.28), rgba(28, 84, 109, 0.1));
+  border: 1px solid rgba(28, 84, 109, 0.6);
+  box-shadow: 0 0 16px rgba(28, 84, 109, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+/* the selected page's folder is a touch larger; the rest sit slightly smaller and quieter */
+.fold-row {
+  --sel: 0.94; --op: 0.68;
+  --p: clamp(0, calc((var(--morph, 0) - 0.5 - var(--i, 0) * 0.05) / 0.3), 1);
+  border-radius: 9px; border: 1px solid transparent; will-change: transform;
+  opacity: calc(var(--op) * var(--p)); transform: scale(calc(var(--sel) * (0.6 + 0.4 * var(--p))));
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s, border-color 0.35s, background 0.35s, box-shadow 0.35s;
+}
+.fold-row[data-current='true'], .fold-row[data-lit='true'] { --sel: 1.08; --op: 1; }
+.fold-row[data-current='true'] { border-color: color-mix(in srgb, var(--m) 60%, transparent); background: color-mix(in srgb, var(--m) 10%, transparent); }
+.fold-row[data-lit='true'] { border-color: color-mix(in srgb, var(--m) 85%, transparent); background: color-mix(in srgb, var(--m) 16%, transparent); box-shadow: 0 0 14px -5px var(--m); } /* the folder a file is leaving / returning to */
+.fold-row__btn {
+  display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 6px; text-decoration: none;
+  color: var(--text-2); font: 600 11px/1 var(--font-body); letter-spacing: 0.01em; transition: color 0.35s;
+}
+.fold-row[data-current='true'] .fold-row__btn, .fold-row[data-lit='true'] .fold-row__btn { color: var(--text); }
+.fold-row__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 9px; }
+
+/* CSS folder: back, the file peeking out, front */
+.fold { position: relative; flex: none; width: 20px; height: 15px; }
+.fold__back { position: absolute; inset: 1.5px 0 0; border-radius: 3px; background: color-mix(in srgb, var(--m) 55%, black); }
+.fold__back::before { content: ''; position: absolute; left: 0; top: -2.5px; width: 8px; height: 4px; border-radius: 2px 2px 0 0; background: inherit; }
+.fold__file {
+  position: absolute; left: 3px; right: 3px; top: 0; height: 8px; border-radius: 2px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0 1px, transparent 1px 3px) center / 100% 45% no-repeat,
+    linear-gradient(180deg, color-mix(in srgb, var(--m) 55%, white), color-mix(in srgb, var(--m) 80%, black));
+}
+.fold__file:not([data-phase='stored']) { visibility: hidden; } /* the file is out; its rect still marks where the drag starts */
+.fold__front {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 11px; border-radius: 3px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--m) 68%, white), var(--m));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ---- Drag layer: file, cursor, dashed route (position/size/opacity are written by the engine) ---- */
+.drag { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+.drag__trail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.drag__path { fill: none; stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.2; stroke-dasharray: 4 6; stroke-linecap: round; opacity: 0; }
+.drag__arrow { fill: rgba(255, 255, 255, 0.85); opacity: 0; }
+.flyer {
+  position: absolute; left: 0; top: 0; visibility: hidden; overflow: hidden; border-radius: 5px;
+  transform-origin: 50% 50%; will-change: transform, width, height;
+  border: 1px solid color-mix(in srgb, var(--m) 70%, white);
+  box-shadow:
+    0 calc(2px + 10px * var(--lift, 0)) calc(5px + 14px * var(--lift, 0)) rgba(0, 0, 0, calc(0.28 + 0.3 * var(--lift, 0))),
+    0 0 calc(12px * var(--lift, 0)) color-mix(in srgb, var(--m) 60%, transparent);
+}
+.drag__cursor { position: absolute; left: 0; top: 0; visibility: hidden; opacity: 0; transform-origin: 2px 1px; will-change: transform; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)); }
+
+/* ---- Container artwork (shared by slot, dragged file, stack): muted fill, soft marks ---- */
+.cface {
+  position: absolute; inset: 0; display: flex; align-items: center; gap: 4px; padding: 0 5px; overflow: hidden;
+  color: color-mix(in srgb, var(--m) 35%, white);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--m) 74%, black), color-mix(in srgb, var(--m) 46%, black));
+}
+.cface--video { justify-content: center; gap: 8px; }
+.cface__icon { flex: none; width: 10px; height: 10px; }
+.cface__wave { flex: 1; min-width: 0; height: 58%; display: flex; align-items: center; gap: 1.5px; overflow: hidden; }
+.cface__wave i { flex: 0 0 2px; border-radius: 1px; background: color-mix(in srgb, var(--m) 35%, white); opacity: 0.75; }
+
+@media (max-width: 900px) { /* desktop-first: the island stays, the folder strip needs its own mobile design */
+  .fp { display: none; }
+  .isl { gap: 8px; padding: 0 6px 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .isl__clip[data-phase='placed'], .isl__stack { animation: none; }
+}

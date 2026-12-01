@@ -1,0 +1,185 @@
+.sig__header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.sig__tape-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(28, 84, 109, 0.12);
+  border: 1px solid rgba(28, 84, 109, 0.35);
+  box-shadow: 0 0 16px rgba(28, 84, 109, 0.18);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  user-select: none;
+}
+
+.sig__tape-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1C546D;
+  box-shadow: 0 0 8px #1C546D;
+  animation: sig-blink 2s ease-in-out infinite;
+}
+
+@keyframes sig-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.sig__tape-tc {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.sig__tape-sep {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.sig__tape-reel {
+  color: #1C546D;
+  font-weight: 700;
+}
+
+.sig__layout {
+  display: grid; grid-template-columns: minmax(220px, 22%) minmax(0, 1fr);
+  gap: var(--space-5); margin-top: var(--space-5); align-items: stretch;
+}
+.sig__tracks { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+
+.sig-desc { display: flex; flex-direction: column; gap: var(--space-3); }
+.sig-desc__title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 2vw, 2rem); line-height: 1.1; }
+.sig-desc__text { margin: 0; font-family: var(--font-body); font-weight: 400; color: var(--text-2); }
+.sig-desc__meta { margin-top: auto; display: grid; gap: var(--space-2); }
+.sig-desc__meta div { display: flex; justify-content: space-between; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: var(--space-2); }
+.sig-desc__meta dt { font-family: var(--font-body); font-weight: 500; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); }
+.sig-desc__meta dd { font-family: var(--font-body); font-weight: 600; color: var(--text); }
+
+/* ---- Landscape track: pixel-precise rAF marquee, left → right ---- */
+.ltrack {
+  position: relative;
+  overflow: hidden;
+  /* NO contain:paint — it clips position:absolute children on some engines */
+  contain: layout style;
+  padding: 18px 0;
+  cursor: default;
+}
+
+/* Fixed edge fades — absolutely positioned inside .ltrack, never animated */
+.ltrack__fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(50px, 9vw, 110px);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.ltrack__fade--left {
+  left: 0;
+  background: linear-gradient(90deg, #000000 0%, rgba(0, 0, 0, 0.82) 30%, rgba(0, 0, 0, 0) 100%);
+}
+
+.ltrack__fade--right {
+  right: 0;
+  background: linear-gradient(270deg, #000000 0%, rgba(0, 0, 0, 0.82) 30%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Inner strip — rAF writes inline transform, NO CSS animation here */
+.ltrack__inner {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  /* Start well off-screen to the LEFT so the rAF can move it rightward */
+  transform: translate3d(0, 0, 0);
+}
+
+.ltrack__group {
+  display: flex;
+  gap: var(--space-4);
+  margin-right: var(--space-4);
+  flex-shrink: 0;
+}
+
+.ltrack__item {
+  flex: 0 0 clamp(290px, 28vw, 380px);
+  min-width: 280px;
+}
+
+/* Uneven editorial vertical offsets — subtle, cinematic */
+.ltrack__item:nth-child(6n + 1) { transform: translateY(-10px); }
+.ltrack__item:nth-child(6n + 2) { transform: translateY(8px); }
+.ltrack__item:nth-child(6n + 3) { transform: translateY(-4px); }
+.ltrack__item:nth-child(6n + 4) { transform: translateY(12px); }
+.ltrack__item:nth-child(6n + 5) { transform: translateY(-6px); }
+.ltrack__item:nth-child(6n + 6) { transform: translateY(6px); }
+
+/* Hover glow — applied to the inner media element, not the item box */
+.ltrack__item .media {
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.ltrack__item .media:hover {
+  border-color: rgba(28, 84, 109, 0.8);
+  box-shadow: 0 0 20px rgba(28, 84, 109, 0.35);
+}
+
+/* ---- Portrait track: continuous bottom → top (tape recorder), three staggered lanes ---- */
+.ptrack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); padding: 0 4%; }
+.ptrack__lane {
+  position: relative; overflow: hidden; aspect-ratio: 9 / 18; border-radius: var(--radius);
+  background: #0a0a0a; border: 1px solid rgba(255, 255, 255, 0.06);
+  contain: layout style paint;
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent);
+}
+/* sprocket-style perforations, like film / tape */
+.ptrack__lane::before, .ptrack__lane::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 5px; z-index: 1;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 0 8px, transparent 8px 16px);
+}
+.ptrack__lane::before { left: 5px; }
+.ptrack__lane::after { right: 5px; }
+.ptrack__inner {
+  display: flex; flex-direction: column; gap: var(--space-3); padding: 0 16px;
+  will-change: transform;
+  /* Each lane scrolls at a slightly different speed for organic rhythm */
+  animation: ptrack-scroll 22s linear infinite;
+}
+/* Stagger lane start offsets so not all lanes are at the same frame */
+.ptrack__lane:nth-child(1) .ptrack__inner { animation-duration: 22s; animation-delay: 0s; }
+.ptrack__lane:nth-child(2) .ptrack__inner { animation-duration: 26s; animation-delay: -9s; }
+.ptrack__lane:nth-child(3) .ptrack__inner { animation-duration: 24s; animation-delay: -5s; }
+/* Hover on a lane independently pauses only that lane */
+.ptrack__lane:hover .ptrack__inner { animation-play-state: paused; }
+
+@keyframes ptrack-scroll {
+  /* translate up by exactly 50% of the doubled column: one full copy */
+  to { transform: translateY(calc(-50% - var(--space-3) / 2)); }
+}
+
+/* Hover zoom on portrait items */
+.ptrack__lane .media {
+  transition: transform 0.45s cubic-bezier(0.25, 0.1, 0.1, 1);
+}
+.ptrack__lane .media:hover { transform: scale(1.055); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ltrack__inner, .ptrack__inner { animation: none; }
+}
+
+@media (max-width: 900px) {
+  .sig__layout { grid-template-columns: 1fr; }
+  .sig-desc { order: 2; }
+  .ltrack__item { flex-basis: 70%; }
+  .ptrack { padding: 0; gap: var(--space-2); }
+  .ptrack__inner { padding: 0 12px; }
+}

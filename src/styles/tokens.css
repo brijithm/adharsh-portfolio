@@ -1,0 +1,40 @@
+@import url('https://fonts.cdnfonts.com/css/sf-pro-display');
+
+:root {
+  /* Palette — Theme Colors (Primary: Deep Teal Blue, Secondary: White, Accent: Black) */
+  --bg: #000000;
+  --bg-2: #050505;
+  --surface: #0a0a0a;
+  --surface-2: #121212;
+
+  --primary: #1C546D;
+  --primary-rgb: 28, 84, 109;
+  --primary-hover: #257193;
+  --primary-active: #164357;
+
+  --accent: #1C546D;
+  --accent-rgb: 28, 84, 109;
+
+  --black: #000000;
+  --white: #FFFFFF;
+  --text: #FFFFFF;
+  --text-2: #a1a1a1;
+  --text-3: rgba(255, 255, 255, 0.45);
+
+  /* Typography — SF Pro Display with robust native fallbacks */
+  --font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'SF Pro', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'SF Pro', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --space-7: 96px;
+
+  --page-pad: clamp(16px, 4vw, 56px);
+  --radius: 14px;
+}

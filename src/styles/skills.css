@@ -1,0 +1,539 @@
+.sk__head {
+  margin-bottom: var(--space-5);
+}
+
+/* Editorial word-by-word reveal scoped for Skills */
+.sk .wrev__word {
+  display: inline-block;
+  white-space: pre-wrap;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: sk-wrev-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sk-wrev-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sk__layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 27%) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+/* Sticky left description card — stays pinned while scrolling categories, releases cleanly at end */
+.sk__left {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+}
+
+.sk__categories {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.sk-desc {
+  display: flex;
+  flex-direction: column;
+  border-color: rgba(28, 84, 109, 0.28);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.sk-desc__stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  will-change: opacity, transform;
+}
+
+/* Layout sizers preserve exact text positions & dimensions while typing */
+.sk-type-box {
+  position: relative;
+}
+
+.sk-type-box__sizer {
+  display: block;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sk-type-box__live {
+  position: absolute;
+  inset: 0;
+}
+
+.sk-type-box__live--right {
+  text-align: right;
+}
+
+.sk-meta-dd {
+  min-width: 120px;
+}
+
+.sk-desc__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sk-desc__cat-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(28, 84, 109, 0.2);
+  border: 1px solid rgba(28, 84, 109, 0.45);
+  color: #ffffff;
+}
+
+.sk-desc__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  line-height: 1.15;
+}
+
+.sk-desc__text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-2);
+  min-height: 4.5em;
+}
+
+.sk-desc__meta {
+  margin-top: var(--space-2);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.sk-desc__meta div {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: var(--space-2);
+}
+
+.sk-desc__meta dt {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.sk-desc__meta dd {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ---- Category blocks ---- */
+.sk-cat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  min-width: 0;
+}
+
+.sk-cat:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.sk-cat__header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sk-cat__title-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.sk-cat__index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: 0.1em;
+}
+
+.sk-cat__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.2vw, 2.1rem);
+  line-height: 1.1;
+  transition: color 0.2s;
+}
+
+.sk-cat.is-active .sk-cat__title {
+  color: #ffffff;
+}
+
+.sk-cat__tagline {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.sk-cat__track-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sk-cat__format-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+}
+
+/* ==========================================================================
+   Non-repeating Skills Gallery + Creative NLE Shuttle Paddles
+   ========================================================================== */
+.skgal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.skgal__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.skgal__viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: auto; /* rAF spring physics drives smooth scrolling directly */
+  padding: 10px 2px;
+  user-select: none;
+}
+
+.skgal__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.skgal__viewport.is-draggable {
+  cursor: grab;
+}
+
+.skgal__viewport.is-draggable:active {
+  cursor: grabbing;
+}
+
+.skgal__track {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  width: max-content;
+}
+
+.skgal__item {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.skgal--landscape .skgal__item {
+  width: clamp(275px, 27vw, 360px);
+}
+
+.skgal--portrait .skgal__item {
+  width: clamp(165px, 15.5vw, 215px);
+}
+
+.skgal__item .media {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s, box-shadow 0.25s;
+}
+
+.skgal__item:hover .media {
+  transform: scale(1.045);
+  border-color: rgba(28, 84, 109, 0.85);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(28, 84, 109, 0.35);
+  z-index: 3;
+}
+
+/* Subtle fixed edge fades when overflowing */
+.skgal__fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(32px, 6vw, 72px);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.skgal__fade--left {
+  left: 0;
+  background: linear-gradient(90deg, #000000 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.skgal__fade--right {
+  right: 0;
+  background: linear-gradient(270deg, #000000 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Sculpted Floating Edge Shuttle Paddles */
+.skgal__paddle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  height: 68px;
+  width: 34px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 14, 18, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s, border-color 0.2s, opacity 0.2s, box-shadow 0.2s;
+  opacity: 0.92;
+}
+
+.skgal__paddle--left {
+  left: -10px;
+}
+
+.skgal__paddle--right {
+  right: -10px;
+}
+
+.skgal__paddle:hover:not(.is-disabled) {
+  background: rgba(28, 84, 109, 0.92);
+  border-color: #257193;
+  box-shadow: 0 0 22px rgba(28, 84, 109, 0.55);
+  transform: translateY(-50%) scale(1.06);
+  opacity: 1;
+}
+
+.skgal__paddle:active:not(.is-disabled) {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.skgal__paddle.is-disabled {
+  opacity: 0.18;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Tiny tactile shuttle grip bars inside the floating paddle */
+.skgal__paddle-bars {
+  display: flex;
+  gap: 2px;
+}
+
+.skgal__paddle-bars i {
+  display: block;
+  width: 1.5px;
+  height: 14px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.38);
+}
+
+/* ==========================================================================
+   Creative Glass-Orb-Below-Bending-Line Shuttle (.gls) — Horizontal & Vertical
+   ========================================================================== */
+.gls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+
+.gls--horizontal {
+  width: 100%;
+  padding: 2px 2px;
+}
+
+.gls--vertical {
+  flex-direction: column;
+  width: 38px;
+  flex-shrink: 0;
+}
+
+.gls__arrow {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 16, 20, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  flex: none;
+  transition: background 0.18s, border-color 0.18s, transform 0.15s, opacity 0.18s;
+}
+
+.gls__arrow:hover:not(.is-disabled) {
+  background: #1C546D;
+  border-color: #257193;
+  color: #ffffff;
+  transform: scale(1.08);
+  box-shadow: 0 0 14px rgba(28, 84, 109, 0.5);
+}
+
+.gls__arrow:active:not(.is-disabled) {
+  transform: scale(0.94);
+}
+
+.gls__arrow.is-disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.gls__rail {
+  position: relative;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.gls--horizontal .gls__rail {
+  flex: 1;
+  height: 38px;
+}
+
+.gls--vertical .gls__rail {
+  flex: 1;
+  width: 38px;
+  min-height: 200px;
+}
+
+.gls__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gls__line {
+  stroke: rgba(255, 255, 255, 0.42);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.gls__line-glow {
+  stroke: rgba(28, 84, 109, 0.75);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  filter: blur(2.5px);
+}
+
+/* Apple-inspired Pure Sliding Frosted Glass Bead (no rolling rotation) */
+.gls__orb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  transform-origin: center center;
+  background: radial-gradient(
+    circle at 32% 24%,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(130, 195, 224, 0.34) 36%,
+    rgba(28, 84, 109, 0.48) 68%,
+    rgba(6, 14, 20, 0.82) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px) saturate(1.4);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  box-shadow:
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.7),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.5),
+    0 5px 16px rgba(0, 0, 0, 0.65),
+    0 0 18px rgba(28, 84, 109, 0.55);
+  overflow: hidden;
+}
+
+.gls__orb-sheen {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  right: 4px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.gls__counter {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.58);
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-desc__stage {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .sk__layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .sk__left {
+    position: static;
+  }
+  .sk__vshuttle {
+    display: none;
+  }
+  .skgal--landscape .skgal__item {
+    width: 255px;
+  }
+  .skgal--portrait .skgal__item {
+    width: 158px;
+  }
+  .skgal__paddle {
+    width: 28px;
+    height: 54px;
+  }
+  .skgal__paddle--left { left: 2px; }
+  .skgal__paddle--right { right: 2px; }
+}

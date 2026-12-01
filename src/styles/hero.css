@@ -1,0 +1,1292 @@
+/* ==========================================================================
+   CINEMATIC VIDEO EDITOR PORTFOLIO — HERO SECTION
+   Visual Target: References 1-5 (cinematic NLE workspace)
+   ========================================================================== */
+
+/* ── Runway / Scrub Scroll (Zero dead swipe) ── */
+.hero-runway {
+  position: relative;
+}
+
+.hero-runway > .hero {
+  position: relative;
+}
+
+/* ── Hero Main Section Shell ── */
+:root { --wprog-h: 30px; }   /* height of the fixed website-progress bar */
+/* the page ends above the fixed bar instead of underneath it */
+body { padding-bottom: var(--wprog-h); }
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #080408;
+  padding: 8px var(--page-pad) var(--wprog-h);   /* room for the fixed bar */
+  box-sizing: border-box;
+  gap: 8px;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   1. WIDE HORIZONTAL NAVBAR (.hnav) — matches Reference 1 exactly
+   ========================================================================== */
+.hero__navbar-wrap {
+  flex: none;
+  width: 100%;
+}
+
+.hnav {
+  display: flex;
+  width: 100%;
+}
+
+.hnav__container {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 22px;
+  height: 58px;
+  background: rgba(10, 8, 12, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  backdrop-filter: blur(20px) saturate(1.15);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Left: Branding — clapperboard + large serif name */
+.hnav__branding {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.hnav__logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+/* LARGE SERIF brand name — matches Ref 1 "Editor's Name" */
+.hnav__brand-name {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* Vertical divider */
+.hnav__divider {
+  display: block;
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.14);
+  flex: none;
+  margin: 0 20px;
+}
+
+/* Right: Nav items — dark pill buttons */
+.hnav__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.hnav__item-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 24px;
+  height: 38px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 7px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.hnav__item-btn:hover:not(.is-active) {
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Active nav item — solid red border + inner glow */
+.hnav__item-btn.is-active {
+  color: #ffffff;
+  background: rgba(229, 9, 20, 0.14);
+  border: 1.5px solid #e50914;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.3), inset 0 0 8px rgba(229, 9, 20, 0.1);
+}
+
+/* Scroll progress line at bottom of navbar */
+.hnav__scrub {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.hnav__scrub-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  will-change: width;
+}
+
+/* ==========================================================================
+   2. MAIN WORKSPACE GRID — laid out from the first reference
+      top row   : monitor (cols 1-3)            | timeline + identity (col 5)
+      bottom row: project media (col 1)         | opening card (cols 3-5)
+      tracks (reference px): bin 610 | 22 | 332 | 33 | side 692. The monitor spans the first three (964);
+      the opening card spans the last three, so it takes the width the compact media bin gives up.
+   ========================================================================== */
+.hero__workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 610fr) minmax(0, 22fr) minmax(0, 332fr) minmax(0, 33fr) minmax(0, 692fr);
+  /* Top-row height: as tall as the screen allows (everything else + the progress bar stays on screen),
+     never taller than the reference proportions, never shorter than the identity stack needs. */
+  --hero-row: clamp(390px, calc(100vh - 424px), calc((100vw - 2 * var(--page-pad)) * 0.27));
+  grid-template-rows: var(--hero-row) auto;
+  row-gap: 12px;
+  align-content: start;
+  position: relative;
+  min-height: 0;
+}
+
+.hero__cell { min-width: 0; }
+.hero__cell--preview { grid-column: 1 / 4; grid-row: 1; display: flex; }
+.hero__cell--side    { grid-column: 5;     grid-row: 1; position: relative; }
+.hero__cell--media   { grid-column: 1;     grid-row: 2; }
+.hero__cell--opening { grid-column: 3 / 6; grid-row: 2; }
+
+/* The side stack is taken out of flow so the monitor alone sets the row height;
+   the identity card flexes to fill what the timeline leaves. */
+.hero__side-stack {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hero__side-stack > .htl { flex: none; }
+.hero__side-stack > .hinfo__card--identity { flex: 1; min-height: 0; overflow: hidden; }
+
+.hero__cell--opening > .hinfo__card { height: 100%; }
+
+/* ==========================================================================
+   3. MAIN VIDEO PREVIEW (.hpvw) — 16:9 cinematic monitor
+   ========================================================================== */
+.hpvw {
+  flex: 1;
+  min-width: 0;
+  background: #080408;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  position: relative;
+}
+
+.hpvw.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  border-radius: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Minimal top-left "16:9" label */
+.hpvw__aspect-badge {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.55);
+  z-index: 10;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Main cinematic viewport — natural 16:9 */
+.hpvw__viewport {
+  position: relative;
+  width: 100%;
+  flex: 1;                   /* fills the top row (reference proportions ~956 x 454 at 1810 x 869) */
+  min-height: 0;
+  background: #060306;
+  overflow: hidden;
+  flex: none;
+}
+
+.hpvw__canvas,
+.hpvw__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Center Play HUD when paused (References 3 & 4) */
+.hpvw__center-play-hud {
+  position: absolute;
+  inset: 0;
+  padding-bottom: 36px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.hpvw__center-play-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  transition: all 0.2s ease;
+}
+
+.hpvw__viewport:hover .hpvw__center-play-btn {
+  background: rgba(229, 9, 20, 0.45);
+  border-color: rgba(229, 9, 20, 0.95);
+  transform: scale(1.08);
+  box-shadow: 0 0 16px rgba(229, 9, 20, 0.5);
+}
+
+/* ── Rewind HUD overlay — centered circular, radial rings (References 2 & 1) ── */
+.hpvw__rewind-hud {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  animation: hud-fadein 0.18s ease both;
+  z-index: 20;
+}
+
+@keyframes hud-fadein {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.hpvw__rewind-core {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: rgba(8, 8, 12, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 25;
+}
+
+.hpvw__rewind-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Concentric radial rings */
+.hpvw__rewind-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  animation: ring-expand 0.9s ease-out infinite;
+}
+
+.hpvw__rewind-ring--1 { width: 132px; height: 132px;  animation-delay: 0s; }
+.hpvw__rewind-ring--2 { width: 164px; height: 164px; animation-delay: 0.25s; }
+.hpvw__rewind-ring--3 { width: 200px; height: 200px; animation-delay: 0.5s; }
+
+@keyframes ring-expand {
+  0%   { opacity: 0.9; transform: translate(-50%, -50%) scale(0.6); }
+  100% { opacity: 0;   transform: translate(-50%, -50%) scale(1.4); }
+}
+
+/* ── Automatic cinematic cut (scene 04): a quick dip + settle, no drag ── */
+.hpvw__cut-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.55), rgba(8, 4, 8, 0.9));
+  animation: cut-flash 0.46s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes cut-flash {
+  0%   { opacity: 0.95; }
+  40%  { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+
+/* ── Bottom control bar (overlaid on the footage) — matches Ref 1, 3, 4 ── */
+.hpvw__bottombar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 12px 10px;
+  background: linear-gradient(to top, rgba(4, 3, 6, 0.82), rgba(4, 3, 6, 0));
+}
+
+/* Clip selectors: 01 02 03 04 */
+.hpvw__clip-selectors {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+
+.hpvw__clip-pill {
+  height: 22px;
+  min-width: 26px;
+  padding: 0 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 5px;
+  display: inline-grid;
+  place-items: center;
+  pointer-events: none;     /* the performance drives the cuts, not the visitor */
+  transition: all 0.18s;
+}
+
+.hpvw__clip-pill.is-active {
+  color: #ffffff;
+  background: rgba(229, 9, 20, 0.22);
+  border-color: rgba(229, 9, 20, 0.85);
+  box-shadow: 0 0 8px rgba(229, 9, 20, 0.4);
+}
+
+/* Red progress scrubber */
+.hpvw__scrubber {
+  flex: 1;
+  position: relative;
+}
+
+.hpvw__scrub-track {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  position: relative;
+}
+
+.hpvw__scrub-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  will-change: width;
+}
+
+.hpvw__scrub-thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 5px rgba(229, 9, 20, 0.7);
+  will-change: left;
+}
+
+.hpvw__timestamp {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+  flex: none;
+}
+
+/* Small icon-only ctrl buttons (volume, fullscreen) */
+.hpvw__ctrl-btn {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  flex: none;
+  transition: all 0.18s;
+}
+
+.hpvw__ctrl-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ==========================================================================
+   4. HORIZONTAL FILMSTRIP TIMELINE (.htl) — matches References 1, 5, 6
+      One time axis: ruler, clips and the red needle all share .htl__lane.
+   ========================================================================== */
+.htl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.htl__canvas {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  background: #09080d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 10px 14px 12px 12px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.htl__track-icon {
+  flex: none;
+  width: 46px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  background: #0d0c12;
+}
+
+.htl__lane {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin-right: 8px;
+}
+
+/* ── Time ruler ── */
+.htl__ruler {
+  position: relative;
+  height: 38px;
+}
+.htl__ruler-mark {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+.htl__ruler-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, 0.62);
+  white-space: nowrap;
+}
+.htl__ruler-ticks {
+  position: absolute;
+  left: 0; right: 0; bottom: 3px;
+  height: 7px;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+  background-size: calc(100% / var(--ticks, 40)) 100%;
+}
+
+/* ── Red playhead: triangle + needle ── */
+.htl__playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0%;
+  width: 2px;
+  margin-left: -1px;
+  z-index: 30;
+  pointer-events: none;
+  will-change: left;
+}
+.htl__playhead-marker {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 13px;
+  height: 11px;
+  background: #e50914;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 0 5px rgba(229, 9, 20, 0.95));
+}
+.htl__playhead-needle {
+  position: absolute;
+  top: 10px;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  background: #e50914;
+  box-shadow: 0 0 6px rgba(229, 9, 20, 0.9);
+}
+
+/* ── Filmstrip lane ── */
+.htl__filmstrip-track {
+  position: relative;
+  height: 66px;
+  background: #040307;
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+/* ── Empty drop slot (dashed; red when a file is arriving) ── */
+.htl__drop-target {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 1.5px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.025);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.htl__drop-target.is-visible { opacity: 1; }
+.htl__drop-target.is-targeted {
+  border-color: rgba(229, 9, 20, 0.95);
+  background: rgba(229, 9, 20, 0.15);
+  box-shadow: inset 0 0 14px rgba(229, 9, 20, 0.25), 0 0 10px rgba(229, 9, 20, 0.35);
+}
+.htl__drop-plus {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.3);
+}
+.htl__drop-target.is-targeted .htl__drop-plus { color: rgba(229, 9, 20, 0.95); }
+
+/* ── A placed clip: cyan-edged filmstrip at its true time position ── */
+.htl__clip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #050409;
+  border: 1.5px solid rgba(6, 182, 212, 0.9);
+  border-radius: 6px;
+  box-shadow: inset 0 0 10px rgba(6, 182, 212, 0.2);
+  /* `backwards`: the keyframes must not keep owning transform, or the leave transition could not run */
+  animation: filmstrip-land 0.42s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  transition: opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+}
+/* scene 04: the clip wipes in left-to-right on a cut instead of popping in */
+.htl__clip.is-cut-in { animation: clip-cut-in 0.62s cubic-bezier(0.65, 0, 0.2, 1) backwards; }
+@keyframes clip-cut-in {
+  0%   { clip-path: inset(0 100% 0 0); filter: brightness(2.4); }
+  100% { clip-path: inset(0 0 0 0);    filter: brightness(1); }
+}
+@keyframes filmstrip-land {
+  0%   { transform: scaleY(0.84); filter: brightness(2); }
+  100% { transform: scaleY(1);    filter: brightness(1); }
+}
+.htl__clip.is-lifted {            /* picked up by the cursor: only a dashed ghost stays behind */
+  opacity: 0.3;
+  border-style: dashed;
+  filter: saturate(0.4);
+}
+.htl__clip.is-leaving {           /* file is home: the timeline clip fades away */
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+}
+
+.htl__frames-row {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+.htl__frame-thumb {
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+  border-right: 1px solid rgba(0, 0, 0, 0.5);
+}
+.htl__frame-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.86;
+  display: block;
+}
+
+.htl__clip-badge {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  bottom: 4px;
+  z-index: 10;
+  display: flex;
+  background: rgba(0, 0, 0, 0.72);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+.htl__clip-title {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Playback controls row (sits under the timeline panel, as in the reference) ── */
+.htl__controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 8px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;      /* demo controls: only the autonomous cursor "presses" them */
+}
+.htl__transport-buttons { display: flex; align-items: center; gap: 8px; }
+.htl__ctrl-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  transition: all 0.18s ease;
+}
+.htl__ctrl-btn--play {
+  background: #e50914;
+  border-color: #e50914;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.45);
+}
+.htl__ctrl-btn.is-active-glow,
+.htl__ctrl-btn--play.is-active-glow {
+  background: rgba(229, 9, 20, 0.5);
+  border-color: rgba(255, 60, 70, 1);
+  box-shadow: 0 0 18px rgba(229, 9, 20, 0.85), inset 0 0 6px rgba(229, 9, 20, 0.6);
+  color: #ffffff;
+  transform: scale(0.94);
+}
+
+.htl__speed-controls { display: flex; align-items: center; gap: 8px; margin-right: auto; margin-left: 12px; }
+.htl__speed-pill {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 52px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.6);
+  transition: all 0.18s ease;
+}
+.htl__speed-pill.is-active {
+  color: #ffffff;
+  background: rgba(229, 9, 20, 0.28);
+  border-color: rgba(229, 9, 20, 1);
+  box-shadow: 0 0 14px rgba(229, 9, 20, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.htl__speed-pill.is-pressed,
+.htl__undo-pill.is-pressed {
+  transform: scale(0.93);
+  border-color: #ff2b36;
+  box-shadow: 0 0 18px rgba(229, 9, 20, 0.85);
+}
+
+/* Undo: revealed only in scene 05 */
+.htl__undo-pill {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #0d0b11;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  opacity: 0;
+  transform: scale(0.7) translateX(-10px);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s, border-color 0.18s;
+}
+.htl__undo-pill.is-visible { opacity: 1; transform: scale(1) translateX(0); }
+
+.htl__timecode-box { display: flex; align-items: center; }
+.htl__timecode-val {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================================================
+   5. PROJECT MEDIA (.hpml) — 3×2 grid, all 6 cards visible, no clipping
+   ========================================================================== */
+.hpml {
+  background: #09080d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.hpml__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 8px;
+}
+
+.hpml__title-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hpml__heading {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+}
+
+.hpml__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hpml__tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.hpml__tab {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 2px 9px;
+  height: 22px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.16s;
+}
+
+.hpml__tab:hover { color: rgba(255, 255, 255, 0.8); }
+
+/* Active tab — solid red fill matching Ref 1 */
+.hpml__tab.is-active {
+  color: #ffffff;
+  background: rgba(229, 9, 20, 0.22);
+  border-color: rgba(229, 9, 20, 0.7);
+}
+
+.hpml__view-toggles {
+  display: flex;
+  gap: 3px;
+}
+
+.hpml__view-btn {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.16s;
+}
+
+.hpml__view-btn.is-active {
+  color: rgba(229, 9, 20, 0.9);
+  border-color: rgba(229, 9, 20, 0.5);
+}
+
+/* 3-column, 2-row grid — compact for no bottom clipping */
+.hpml__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hpml__card {
+  background: rgba(12, 10, 16, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 7px;
+  overflow: hidden;
+  outline: none;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.25s, opacity 0.25s;
+}
+
+/* cursor hovers the file */
+.hpml__card.is-hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  transform: translateY(-2px);
+}
+
+/* mouse-down: lifts slightly, cyan glow */
+.hpml__card.is-selected {
+  border-color: rgba(6, 182, 212, 0.95);
+  box-shadow: 0 0 14px rgba(6, 182, 212, 0.45), inset 0 0 8px rgba(6, 182, 212, 0.14);
+  transform: translateY(-3px);
+}
+
+/* its file is being carried, or sits in the timeline: the bin keeps a ghost */
+.hpml__card.is-dragged,
+.hpml__card.is-placed {
+  opacity: 0.3;
+  transform: scale(0.96);
+  border-style: dashed;
+  border-color: rgba(6, 182, 212, 0.4);
+  box-shadow: none;
+}
+
+/* a file is coming home: destination lights up, then settles */
+.hpml__card.is-placed.is-returning {
+  opacity: 0.8;
+  transform: scale(1);
+  border-style: solid;
+  border-color: rgba(6, 182, 212, 0.95);
+  box-shadow: 0 0 16px rgba(6, 182, 212, 0.55);
+}
+.hpml__card.is-returning:not(.is-placed) {
+  animation: card-settle 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  border-color: rgba(6, 182, 212, 0.85);
+  box-shadow: 0 0 14px rgba(6, 182, 212, 0.45);
+}
+@keyframes card-settle {
+  0%   { opacity: 0.3; transform: scale(0.92); }
+  100% { opacity: 1;   transform: scale(1); }
+}
+
+.hpml__thumb-wrap {
+  position: relative;
+  aspect-ratio: 2.33 / 1;    /* narrower bin, same card height */
+  background: #040208;
+  overflow: hidden;
+}
+.hpml__thumb-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* film icon — bottom right of the thumbnail (reference) */
+.hpml__camera-icon {
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  line-height: 0;
+  padding: 3px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* filename left, duration right */
+.hpml__card-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px 7px;
+}
+.hpml__card-filename {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hpml__duration-badge {
+  flex: none;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ==========================================================================
+   6. EDITOR IDENTITY & OPENING CARDS (.hinfo) — matches Reference 1
+   ========================================================================== */
+.hinfo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hinfo__card {
+  background: rgba(12, 10, 16, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 20px 22px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Eyebrow — "VIDEO EDITOR" / "OPENING" */
+.hinfo__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.4);
+  display: block;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+/* Large serif editor name — matches Ref 1 "Editor Name" headline */
+.hinfo__name {
+  margin: 0 0 5px;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, min(5.8vw, calc((var(--hero-row, 440px) - 300px) / 0.95)), 6.6rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+/* Red role — matches Ref 1 "CREATIVE ROLE" */
+.hinfo__role {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.hinfo__statement {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.58);
+  max-width: 50ch;
+}
+
+/* Opening card — headline + text + 3-col facts */
+.hinfo__headline {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 2.9vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.hinfo__intro-text {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* 3-column fact boxes, right-side stacked in Ref 1 */
+.hinfo__card--opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  column-gap: 56px;
+  align-items: center;
+}
+.hinfo__facts-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.hinfo__fact-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 0 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hinfo__fact-label {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.hinfo__fact-val {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   7. AUTONOMOUS CURSOR LAYER (.hcur-*) — independent of the visitor's real mouse
+   ========================================================================== */
+.hcur-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+  overflow: hidden;
+}
+
+/* glowing trail that follows the carried file (segments are written per frame) */
+.hcur-trail-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.hcur-trail-group { filter: drop-shadow(0 0 5px rgba(6, 182, 212, 0.85)); }
+
+.hcur-fx { position: absolute; inset: 0; pointer-events: none; }
+
+/* the arrow; its tip is the hotspot */
+.hcur-pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(-200px, -200px, 0);
+  transition: opacity 0.4s ease;
+}
+.hcur-pointer.is-shown { opacity: 1; }
+.hcur-svg {
+  display: block;
+  transform-origin: 2px 2px;
+  transition: transform 0.12s ease;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+.hcur-svg.is-pressed { transform: scale(0.82); }
+
+/* click ripple */
+.hcur-ripple {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+}
+.hcur-ripple.is-active { animation: ripple-bloom 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+@keyframes ripple-bloom {
+  0%   { opacity: 0.9; transform: translate(-50%, -50%) scale(0.3); }
+  100% { opacity: 0;   transform: translate(-50%, -50%) scale(2.5); }
+}
+
+/* the carried file: a miniature of the media card, welded to the cursor tip.
+   Size comes from CARRY in heroSequenceConfig.js; position/rotation/scale are written per frame. */
+.hcur-drag-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  transform-origin: 50% 50%;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #060308;
+  border: 1.5px solid rgba(6, 182, 212, 0.95);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8), 0 0 14px rgba(6, 182, 212, 0.5);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.hcur-drag-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hcur-drag-info {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 2px 6px;
+  background: rgba(0, 0, 0, 0.82);
+}
+.hcur-drag-title {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hcur-drag-dur { font-family: var(--font-mono); font-size: 7.5px; color: rgba(255, 255, 255, 0.6); flex: none; }
+
+/* a timeline clip flying home to its media card (undo) */
+.hcur-ghost {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  border-radius: 6px;
+  background-size: cover;
+  background-position: center;
+  border: 1.5px solid rgba(6, 182, 212, 0.95);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), 0 0 12px rgba(6, 182, 212, 0.45);
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   8. WEBSITE PROGRESS (.wprog)
+   ========================================================================== */
+/* Fixed to the bottom of the window, like a navbar: permanent on every section while scrolling. */
+.wprog {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  height: var(--wprog-h);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 var(--page-pad);
+  background: rgba(8, 4, 8, 0.94);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.wprog__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.wprog__track {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 10px), #0d0a12;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.wprog__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(229, 9, 20, 0.32);
+}
+
+.wprog__head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 5px rgba(229, 9, 20, 0.8);
+}
+
+/* ==========================================================================
+   9. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .hero__workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 12px; }
+  .hero__cell--preview,
+  .hero__cell--side,
+  .hero__cell--media,
+  .hero__cell--opening { grid-column: 1; grid-row: auto; }
+  .hero__cell--side { position: static; }
+  .hero__side-stack { position: static; }
+  .hero__cell--opening > .hinfo__card { height: auto; }
+}
+
+@media (max-width: 768px) {
+  .hnav__items { display: none; }
+  .hpml__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hinfo__card--opening { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .htl__clip,
+  .hcur-ripple.is-active,
+  .hpml__card.is-returning,
+  .hpvw__rewind-ring,
+  .hpvw__rewind-hud,
+  .hpvw__cut-flash { animation: none; }
+}
+
+/* running page clock: fixed width so the track does not jiggle as digits change */
+.wprog__label--time { min-width: 4.2ch; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, 0.6); }
