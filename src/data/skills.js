@@ -1,4 +1,14 @@
-import { curatedUrl } from './curatedMedia.js';
+import { CURATED_WORKS_FILES } from './curatedMedia.js';
+import { resolveHostedVideo } from '../lib/cloudinary.js';
+
+const hosted = (key) => {
+  const res = resolveHostedVideo(key, CURATED_WORKS_FILES[key]);
+  return {
+    curatedKey: key,
+    videoUrl: res.videoUrl,
+    thumbnail: res.thumbnail,
+  };
+};
 
 // Exact five portfolio skill categories aligned with Works/ curated assets.
 export const SKILL_CATEGORIES = [
@@ -15,8 +25,7 @@ export const SKILL_CATEGORIES = [
         category: 'AI Videos',
         aspect: '16:9',
         duration: 24,
-        videoUrl: curatedUrl('ai-wedding.mp4'),
-        thumbnail: null,
+        ...hosted('ai-wedding.mp4'),
         description:
           'Widescreen AI-enhanced wedding concept balancing stylized atmosphere with real-world narrative pacing and smooth tonal transitions.',
       },
@@ -36,8 +45,7 @@ export const SKILL_CATEGORIES = [
         category: 'Commercial Reels',
         aspect: '16:9',
         duration: 23,
-        videoUrl: curatedUrl('comm-theatre-4k.mp4'),
-        thumbnail: null,
+        ...hosted('comm-theatre-4k.mp4'),
         description:
           'Theatrical 4K master spot driven by tight sound risers, punchy visual rhythm, and clean cinema luminance.',
       },
@@ -47,8 +55,7 @@ export const SKILL_CATEGORIES = [
         category: 'Commercial Reels',
         aspect: '16:9',
         duration: 31,
-        videoUrl: curatedUrl('comm-jewels.mp4'),
-        thumbnail: null,
+        ...hosted('comm-jewels.mp4'),
         description:
           'Macro product storytelling accentuating gleam, shallow depth-of-field pacing, and refined luxury tone.',
       },
@@ -58,8 +65,7 @@ export const SKILL_CATEGORIES = [
         category: 'Commercial Reels',
         aspect: '16:9',
         duration: 40,
-        videoUrl: curatedUrl('comm-gv-reel.mp4'),
-        thumbnail: null,
+        ...hosted('comm-gv-reel.mp4'),
         description:
           'Commercial widescreen edit pairing kinetic camera motion with crisp editorial pacing.',
       },
@@ -69,8 +75,7 @@ export const SKILL_CATEGORIES = [
         category: 'Commercial Reels',
         aspect: '16:9',
         duration: 42,
-        videoUrl: curatedUrl('comm-dmk.mp4'),
-        thumbnail: null,
+        ...hosted('comm-dmk.mp4'),
         description:
           'Structured multi-scene feature film anchored by clear dialogue timing and visual continuity.',
       },
@@ -81,8 +86,7 @@ export const SKILL_CATEGORIES = [
         aspect: '16:9',
         rotate: -90,
         duration: 30,
-        videoUrl: curatedUrl('comm-vj-reel-2.mp4'),
-        thumbnail: null,
+        ...hosted('comm-vj-reel-2.mp4'),
         description:
           'Personality-driven commercial reel rotated upright into widescreen framing, balancing spoken clarity with rhythmic B-roll intercuts.',
       },
@@ -93,8 +97,7 @@ export const SKILL_CATEGORIES = [
         aspect: '16:9',
         rotate: -90,
         duration: 38,
-        videoUrl: curatedUrl('comm-aajeedh.mp4'),
-        thumbnail: null,
+        ...hosted('comm-aajeedh.mp4'),
         description:
           'Music-anchored stage promo rotated anti-clockwise into widescreen 16:9, graded for moody stage lighting and sharp beat sync.',
       },
@@ -106,8 +109,7 @@ export const SKILL_CATEGORIES = [
         category: 'Commercial Reels',
         aspect: '9:16',
         duration: 32,
-        videoUrl: curatedUrl('comm-reel-1.mp4'),
-        thumbnail: null,
+        ...hosted('comm-reel-1.mp4'),
         description:
           'Vertical brand commercial tailored with an instant visual hook and snappy scene handoffs.',
       },
@@ -117,8 +119,7 @@ export const SKILL_CATEGORIES = [
         category: 'Commercial Reels',
         aspect: '9:16',
         duration: 43,
-        videoUrl: curatedUrl('comm-sample-10.mp4'),
-        thumbnail: null,
+        ...hosted('comm-sample-10.mp4'),
         description:
           '4K vertical spot built around clean negative space and bold commercial framing.',
       },
@@ -128,8 +129,7 @@ export const SKILL_CATEGORIES = [
         category: 'Commercial Reels',
         aspect: '9:16',
         duration: 29,
-        videoUrl: curatedUrl('comm-manase.mp4'),
-        thumbnail: null,
+        ...hosted('comm-manase.mp4'),
         description:
           'Cinematic vertical teaser re-composed specifically for mobile full-screen immersion.',
       },
@@ -149,8 +149,7 @@ export const SKILL_CATEGORIES = [
         category: 'Content Creation',
         aspect: '9:16',
         duration: 30,
-        videoUrl: curatedUrl('cc-green-trends.mp4'),
-        thumbnail: null,
+        ...hosted('cc-green-trends.mp4'),
         description:
           'Lifestyle salon content featuring crisp audio mixing, fast before/after reveals, and vibrant natural color.',
       },
@@ -160,8 +159,7 @@ export const SKILL_CATEGORIES = [
         category: 'Content Creation',
         aspect: '9:16',
         duration: 28,
-        videoUrl: curatedUrl('cc-podcast.mp4'),
-        thumbnail: null,
+        ...hosted('cc-podcast.mp4'),
         description:
           'Tight conversational podcast clip shaped to maximize storytelling clarity without losing natural cadence.',
       },
@@ -171,8 +169,7 @@ export const SKILL_CATEGORIES = [
         category: 'Content Creation',
         aspect: '9:16',
         duration: 42,
-        videoUrl: curatedUrl('cc-reliance.mp4'),
-        thumbnail: null,
+        ...hosted('cc-reliance.mp4'),
         description:
           'Tech retail showcase highlighting product features with quick cutaway timing and energetic pacing.',
       },
@@ -182,8 +179,7 @@ export const SKILL_CATEGORIES = [
         category: 'Content Creation',
         aspect: '9:16',
         duration: 43,
-        videoUrl: curatedUrl('cc-teashop.mp4'),
-        thumbnail: null,
+        ...hosted('cc-teashop.mp4'),
         description:
           'Warm, human-first brand story leaning into ambient textures, expressive close-ups, and clean pacing.',
       },
@@ -193,8 +189,7 @@ export const SKILL_CATEGORIES = [
         category: 'Content Creation',
         aspect: '9:16',
         duration: 46,
-        videoUrl: curatedUrl('cc-menswear.mp4'),
-        thumbnail: null,
+        ...hosted('cc-menswear.mp4'),
         description:
           'Apparel reel structured around confident wardrobe transitions and crisp rhythmic audio cues.',
       },
@@ -214,8 +209,7 @@ export const SKILL_CATEGORIES = [
         category: 'Montage Reels',
         aspect: '9:16',
         duration: 18,
-        videoUrl: curatedUrl('montage-bike.mp4'),
-        thumbnail: null,
+        ...hosted('montage-bike.mp4'),
         description:
           'Aggressive velocity ramps, engine Foley layering, and seamless whip transitions cut on the snare.',
       },
@@ -225,8 +219,7 @@ export const SKILL_CATEGORIES = [
         category: 'Montage Reels',
         aspect: '9:16',
         duration: 19,
-        videoUrl: curatedUrl('montage-teaser.mp4'),
-        thumbnail: null,
+        ...hosted('montage-teaser.mp4'),
         description:
           'Compact vertical hype cut accelerating smoothly through high-contrast event moments.',
       },
@@ -236,8 +229,7 @@ export const SKILL_CATEGORIES = [
         category: 'Montage Reels',
         aspect: '9:16',
         duration: 33,
-        videoUrl: curatedUrl('montage-onam.mp4'),
-        thumbnail: null,
+        ...hosted('montage-onam.mp4'),
         description:
           'Campus celebration aftermovie driven by crowd energy, color continuity, and rhythmic cross-cuts.',
       },
@@ -247,8 +239,7 @@ export const SKILL_CATEGORIES = [
         category: 'Montage Reels',
         aspect: '9:16',
         duration: 29,
-        videoUrl: curatedUrl('montage-pongal.mp4'),
-        thumbnail: null,
+        ...hosted('montage-pongal.mp4'),
         description:
           '4K festive montage rich in warm highlights and fluid motion-matched transitions.',
       },
@@ -268,8 +259,7 @@ export const SKILL_CATEGORIES = [
         category: 'Motion Graphics',
         aspect: '9:16',
         duration: 41,
-        videoUrl: curatedUrl('mg-ae-cut1.mp4'),
-        thumbnail: null,
+        ...hosted('mg-ae-cut1.mp4'),
         description:
           'Graph-editor-tuned typography and graphic overlays synchronized cleanly with voice and beat accents.',
       },
@@ -279,8 +269,7 @@ export const SKILL_CATEGORIES = [
         category: 'Motion Graphics',
         aspect: '9:16',
         duration: 22,
-        videoUrl: curatedUrl('mg-final-upload.mp4'),
-        thumbnail: null,
+        ...hosted('mg-final-upload.mp4'),
         description:
           'Crisp motion compositing sequence pairing subtle depth blur with sharp vector motion cues.',
       },

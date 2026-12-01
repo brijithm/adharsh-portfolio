@@ -142,7 +142,7 @@ export default function MediaSlot({
           disablePictureInPicture
           disableRemotePlayback
           onContextMenu={(e) => e.preventDefault()}
-          preload={nearView || isModal ? 'metadata' : 'none'}
+          preload={isModal ? 'metadata' : (m.thumbnail ? 'none' : nearView ? 'metadata' : 'none')}
           onLoadedMetadata={handleLoadedMetadata}
           onTimeUpdate={isModal ? (e) => setCurTime(e.currentTarget.currentTime) : undefined}
           onClick={isModal ? toggleModalVideo : undefined}
