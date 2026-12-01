@@ -5,6 +5,7 @@ const hosted = (key) => {
   const res = resolveHostedVideo(key, CURATED_WORKS_FILES[key]);
   return {
     curatedKey: key,
+    publicId: res.publicId,
     videoUrl: res.videoUrl,
     thumbnail: res.thumbnail,
   };

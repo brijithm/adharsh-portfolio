@@ -1,11 +1,24 @@
 import manifest from '../data/cloudinaryManifest.json' with { type: 'json' };
 
+function normalizeCloudName(value) {
+  const trimmed = String(value || '').trim();
+  if (!trimmed) return '';
+  if (/^(your[_-]|placeholder|undefined|null)/i.test(trimmed)) return '';
+  return trimmed;
+}
+
+// Read VITE_CLOUDINARY_CLOUD_NAME directly while staying safe in Node ESM tests where import.meta.env is undefined.
+let rawEnvCloudName = '';
+try {
+  rawEnvCloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || '';
+} catch {
+  rawEnvCloudName = '';
+}
+
 // Public cloud name — only public identifier, never API key/secret.
-const ENV = typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env : {};
 const CLOUD_NAME =
-  ENV.VITE_CLOUDINARY_CLOUD_NAME ||
-  manifest?.cloudName ||
-  '';
+  normalizeCloudName(rawEnvCloudName) ||
+  normalizeCloudName(manifest?.cloudName);
 
 export function buildPublicId(category, filename) {
   const slug = (str) =>
@@ -19,29 +32,35 @@ export function buildPublicId(category, filename) {
 
 // Optimized Cloudinary video delivery URL (f_auto + q_auto keeps crisp source quality at lower bandwidth)
 export function cloudinaryVideoUrl(publicId, { cloudName = CLOUD_NAME, quality = 'auto:good' } = {}) {
-  if (!cloudName || !publicId) return null;
+  const cleanCloud = normalizeCloudName(cloudName);
+  if (!cleanCloud || !publicId) return null;
   const cleanId = publicId.replace(/^\/+/, '').replace(/\.[^/.]+$/, '');
-  return `https://res.cloudinary.com/${cloudName}/video/upload/f_auto,q_${quality}/${cleanId}.mp4`;
+  return `https://res.cloudinary.com/${cleanCloud}/video/upload/f_auto,q_${quality}/${cleanId}.mp4`;
 }
 
 // Auto-generated poster thumbnail from the video at 1.0s mark (zero extra media upload needed)
 export function cloudinaryPosterUrl(publicId, { cloudName = CLOUD_NAME, width = 720, offsetSec = '1.0' } = {}) {
-  if (!cloudName || !publicId) return null;
+  const cleanCloud = normalizeCloudName(cloudName);
+  if (!cleanCloud || !publicId) return null;
   const cleanId = publicId.replace(/^\/+/, '').replace(/\.[^/.]+$/, '');
-  return `https://res.cloudinary.com/${cloudName}/video/upload/so_${offsetSec},f_auto,q_auto,w_${width}/${cleanId}.jpg`;
+  return `https://res.cloudinary.com/${cleanCloud}/video/upload/so_${offsetSec},f_auto,q_auto,w_${width}/${cleanId}.jpg`;
 }
 
-// Resolves a curated key (e.g. 'ai-wedding.mp4') or Works relative path to hosted Cloudinary URL + poster.
-// Falls back to local /media/curated/<key> ONLY in local Vite dev mode when not yet uploaded.
+// Resolves a curated key (e.g. 'ai-wedding.mp4') or Works relative path to its hosted Cloudinary URL + poster.
+// Always uses the manifest's actual cloudName and publicId (or secureUrl) when present, never /media/curated/.
 export function resolveHostedVideo(curatedKey, worksRelPath = null) {
   const entry =
     (curatedKey && manifest?.byKey?.[curatedKey]) ||
     (worksRelPath && manifest?.byPath?.[worksRelPath]) ||
     null;
 
-  if (entry && entry.publicId && (entry.status === 'uploaded' || entry.status === 'skipped')) {
-    const cloud = CLOUD_NAME || entry.cloudName;
-    if (cloud) {
+  if (entry && entry.status !== 'failed' && (entry.publicId || entry.secureUrl)) {
+    const cloud =
+      normalizeCloudName(entry.cloudName) ||
+      CLOUD_NAME ||
+      normalizeCloudName(manifest?.cloudName);
+
+    if (entry.publicId && cloud) {
       return {
         videoUrl: cloudinaryVideoUrl(entry.publicId, { cloudName: cloud }),
         thumbnail: cloudinaryPosterUrl(entry.publicId, { cloudName: cloud }),
@@ -49,28 +68,19 @@ export function resolveHostedVideo(curatedKey, worksRelPath = null) {
         hosted: true,
       };
     }
+
     if (entry.secureUrl) {
       return {
         videoUrl: entry.secureUrl,
         thumbnail: null,
-        publicId: entry.publicId,
+        publicId: entry.publicId || null,
         hosted: true,
       };
     }
   }
 
-  // Fallback for pre-upload local dev only (Vercel production has no Works/ middleware)
-  if (ENV.DEV && curatedKey) {
-    return {
-      videoUrl: `/media/curated/${curatedKey}`,
-      thumbnail: null,
-      publicId: null,
-      hosted: false,
-    };
-  }
-
-  // If VITE_CLOUDINARY_CLOUD_NAME is configured in Vercel before manifest refresh, derive predictable publicId
-  if (CLOUD_NAME && worksRelPath) {
+  // Fallback ONLY when no manifest entry exists yet and a valid cloud name is configured
+  if (!entry && CLOUD_NAME && worksRelPath) {
     const parts = worksRelPath.split('/');
     if (parts.length >= 3) {
       const pid = buildPublicId(parts[1], parts[parts.length - 1]);
