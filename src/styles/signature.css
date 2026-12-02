@@ -148,22 +148,20 @@
 }
 .ptrack__lane::before { left: 5px; }
 .ptrack__lane::after { right: 5px; }
+/* Inner strip — rAF writes inline transform, NO CSS animation here */
 .ptrack__inner {
-  display: flex; flex-direction: column; gap: var(--space-3); padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px;
   will-change: transform;
-  /* Each lane scrolls at a slightly different speed for organic rhythm */
-  animation: ptrack-scroll 22s linear infinite;
+  transform: translate3d(0, 0, 0);
 }
-/* Stagger lane start offsets so not all lanes are at the same frame */
-.ptrack__lane:nth-child(1) .ptrack__inner { animation-duration: 22s; animation-delay: 0s; }
-.ptrack__lane:nth-child(2) .ptrack__inner { animation-duration: 26s; animation-delay: -9s; }
-.ptrack__lane:nth-child(3) .ptrack__inner { animation-duration: 24s; animation-delay: -5s; }
-/* Hover on a lane independently pauses only that lane */
-.ptrack__lane:hover .ptrack__inner { animation-play-state: paused; }
-
-@keyframes ptrack-scroll {
-  /* translate up by exactly 50% of the doubled column: one full copy */
-  to { transform: translateY(calc(-50% - var(--space-3) / 2)); }
+.ptrack__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  flex-shrink: 0;
 }
 
 /* Hover zoom on portrait items */
@@ -171,10 +169,6 @@
   transition: transform 0.45s cubic-bezier(0.25, 0.1, 0.1, 1);
 }
 .ptrack__lane .media:hover { transform: scale(1.055); }
-
-@media (prefers-reduced-motion: reduce) {
-  .ltrack__inner, .ptrack__inner { animation: none; }
-}
 
 @media (max-width: 900px) {
   .sig__layout { grid-template-columns: 1fr; }
