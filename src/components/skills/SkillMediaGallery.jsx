@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import MediaSlot from '../MediaSlot.jsx';
 import GlassLineShuttle from './GlassLineShuttle.jsx';
+import { RevealBlock } from '../MotionText.jsx';
 
 // Non-repeating horizontal clip gallery:
 // - Displays each curated clip strictly ONCE (no clones / duplicates).
@@ -273,16 +274,18 @@ export default function SkillMediaGallery({ items, aspect, label, onSelect, onHo
           }}
         >
           <div className="skgal__track" ref={trackRef}>
-            {items.map((it) => (
-              <div
+            {items.map((it, idx) => (
+              <RevealBlock
                 key={it.id}
+                variant="card"
                 className="skgal__item"
+                delayMs={Math.min(idx, 5) * 70}
                 data-aspect={it.aspect}
                 onMouseEnter={() => handleItemHover(it)}
                 onFocus={() => onHoverItem?.(it)}
               >
                 <MediaSlot item={it} onClick={() => handleCardClick(it)} />
-              </div>
+              </RevealBlock>
             ))}
           </div>
         </div>

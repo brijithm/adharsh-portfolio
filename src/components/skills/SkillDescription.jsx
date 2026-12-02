@@ -75,17 +75,19 @@ export default function SkillDescription({ category, item }) {
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    if (reduced || typeof stage.animate !== 'function') {
+    if (typeof stage.animate !== 'function') {
       setShown({ category, item, key: targetKey });
       return undefined;
     }
 
     const anim = stage.animate(
-      [
-        { opacity: 1, transform: 'translateY(0)' },
-        { opacity: 0, transform: 'translateY(-4px)' },
-      ],
-      { duration: 150, easing: 'ease-out', fill: 'forwards' }
+      reduced
+        ? [{ opacity: 1 }, { opacity: 0 }]
+        : [
+            { opacity: 1, transform: 'translateY(0)' },
+            { opacity: 0, transform: 'translateY(-4px)' },
+          ],
+      { duration: reduced ? 130 : 160, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
     );
     fadeOutAnimRef.current = anim;
 
@@ -127,7 +129,7 @@ export default function SkillDescription({ category, item }) {
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    if (reduced || isFirstMount.current) {
+    if (isFirstMount.current) {
       isFirstMount.current = false;
       stage.style.opacity = '1';
       stage.style.transform = 'translateY(0)';
@@ -144,11 +146,13 @@ export default function SkillDescription({ category, item }) {
 
     if (typeof stage.animate === 'function') {
       const fadeIn = stage.animate(
-        [
-          { opacity: 0, transform: 'translateY(6px)' },
-          { opacity: 1, transform: 'translateY(0)' },
-        ],
-        { duration: 280, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+        reduced
+          ? [{ opacity: 0 }, { opacity: 1 }]
+          : [
+              { opacity: 0, transform: 'translateY(6px)' },
+              { opacity: 1, transform: 'translateY(0)' },
+            ],
+        { duration: reduced ? 240 : 300, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
       );
       fadeInAnimRef.current = fadeIn;
       fadeIn.finished
@@ -165,10 +169,10 @@ export default function SkillDescription({ category, item }) {
       stage.style.transform = 'translateY(0)';
     }
 
-    const TYPE_DELAY_MS = 60;
-    const TITLE_CPS = 28;
-    const BODY_CPS = 58;
-    const META_CPS = 42;
+    const TYPE_DELAY_MS = reduced ? 30 : 60;
+    const TITLE_CPS = reduced ? 42 : 28;
+    const BODY_CPS = reduced ? 88 : 58;
+    const META_CPS = reduced ? 64 : 42;
 
     const tTitle = (title.length / TITLE_CPS) * 1000;
     const tBody = (body.length / BODY_CPS) * 1000;

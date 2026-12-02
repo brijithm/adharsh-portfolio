@@ -1,5 +1,47 @@
-.sk__head {
+.sk__head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
   margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sk__head {
+  margin-bottom: 0;
+}
+
+.sk__meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+}
+
+.sk__meta-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #257193;
+  box-shadow: 0 0 8px rgba(37, 113, 147, 0.75);
+}
+
+.sk__meta-code {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.sk__meta-sep {
+  opacity: 0.35;
 }
 
 /* Editorial word-by-word reveal scoped for Skills */
@@ -160,13 +202,227 @@
 .sk-cat__header {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
-.sk-cat__title-row {
+.sk-cat__row-btn {
+  appearance: none;
+  width: 100%;
+  padding: 6px 0 12px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.sk-cat__row-btn:hover,
+.sk-cat__row-btn:focus-visible,
+.sk-cat__row-btn.is-open {
+  border-bottom-color: rgba(124, 197, 227, 0.45);
+  outline: none;
+}
+
+.sk-cat__row-static {
   display: flex;
   align-items: baseline;
   gap: var(--space-3);
+}
+
+.sk-cat__heading-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.sk-cat__kicker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sk-cat__kicker-sep {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.sk-cat__editorial-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.sk-cat__row-btn:hover .sk-cat__editorial-label,
+.sk-cat__row-btn.is-open .sk-cat__editorial-label {
+  color: #7cc5e3;
+}
+
+.sk-cat__chevron {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.65);
+  transform: rotate(0deg);
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.22s ease;
+}
+
+.sk-cat__row-btn:hover .sk-cat__chevron,
+.sk-cat__row-btn:focus-visible .sk-cat__chevron {
+  color: #ffffff;
+}
+
+.sk-cat__row-btn.is-open .sk-cat__chevron {
+  transform: rotate(180deg);
+  color: #7cc5e3;
+}
+
+/* Smooth compact editorial drawer beneath category row + GPU scaleX 2px progress lines */
+.sk-cap__drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: grid-template-rows, opacity;
+}
+
+.sk-cap__drawer.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.sk-cap__drawer-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.sk-cap__editorial-panel {
+  padding: 12px 0 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sk-cap__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sk-cap__panel-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #7cc5e3;
+}
+
+.sk-cap__panel-note {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.sk-cap__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.sk-cap__item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition:
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--cap-delay, 0ms),
+    transform 0.46s cubic-bezier(0.22, 1, 0.36, 1) var(--cap-delay, 0ms);
+}
+
+.sk-cap__drawer.is-open .sk-cap__item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.sk-cap__item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sk-cap__item-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.sk-cap__item-name {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.sk-cap__item-note {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.sk-cap__pct {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.88);
+  flex: none;
+}
+
+.sk-cap__track {
+  position: relative;
+  height: 2px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.sk-cap__fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #257193 0%, #9ed9f2 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+  transition: transform 0.76s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--cap-delay, 0ms) + 80ms);
+}
+
+.sk-cap__drawer.is-open .sk-cap__fill {
+  transform: scaleX(var(--cap-ratio, 0.85));
 }
 
 .sk-cat__index {
@@ -508,12 +764,27 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sk-desc__stage {
-    transition: none !important;
+  .sk-cat__chevron {
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
+  }
+  .sk-cap__drawer {
+    transition:
+      grid-template-rows 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sk-cap__item {
+    transition: opacity 0.34s ease var(--cap-delay, 0ms), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--cap-delay, 0ms);
+  }
+  .sk-cap__fill {
+    transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--cap-delay, 0ms) + 60ms);
   }
 }
 
 @media (max-width: 900px) {
+  .sk__head-row {
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+  }
   .sk__layout {
     grid-template-columns: 1fr;
     gap: var(--space-4);

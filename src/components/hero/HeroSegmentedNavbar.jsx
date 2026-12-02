@@ -7,13 +7,12 @@ import { editorEngine } from '../../lib/editorEngine.js';
 import { editorStore, useEditorState } from '../../lib/editorStore.js';
 
 const NAV_ITEMS = [
-  { id: 'hero',           label: 'HERO',      sectionIndex: 0 },
-  { id: 'signature-cuts', label: 'SIGNATURE', sectionIndex: 1 },
-  { id: 'signature-cuts', label: 'CUTS',      sectionIndex: 1 },
-  { id: 'clip-archive',   label: 'ARCHIVE',   sectionIndex: 2 },
-  { id: 'the-editor',     label: 'EDITOR',    sectionIndex: 3 },
-  { id: 'skills',         label: 'SKILLS',    sectionIndex: 4 },
-  { id: 'contact',        label: 'CONTACT',   sectionIndex: 5 },
+  { id: 'hero',           label: 'HERO',       sectionIndex: 0 },
+  { id: 'signature-cuts', label: 'HIGHLIGHTS', sectionIndex: 1 },
+  { id: 'clip-archive',   label: 'ARCHIVE',    sectionIndex: 2 },
+  { id: 'the-editor',     label: 'EDITOR',     sectionIndex: 3 },
+  { id: 'skills',         label: 'ARSENAL',    sectionIndex: 4 },
+  { id: 'contact',        label: 'CONTACT',    sectionIndex: 5 },
 ];
 
 export default function HeroSegmentedNavbar({ onNavigate }) {

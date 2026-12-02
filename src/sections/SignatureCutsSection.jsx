@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import SectionHeading from '../components/SectionHeading.jsx';
 import SignatureDescription from '../components/signature/SignatureDescription.jsx';
-import LandscapeVideoTrack from '../components/signature/LandscapeVideoTrack.jsx';
-import PortraitVideoTrack from '../components/signature/PortraitVideoTrack.jsx';
+import SignatureGallery from '../components/signature/SignatureGallery.jsx';
 import VideoModal from '../components/VideoModal.jsx';
 import { signatureLandscape, signaturePortrait } from '../data/media.js';
 import '../styles/signature.css';
@@ -24,10 +23,11 @@ export default function SignatureCutsSection() {
 
       <div className="sig__layout">
         <SignatureDescription item={signatureLandscape[0]} />
-        <div className="sig__tracks">
-          <LandscapeVideoTrack items={signatureLandscape} onSelect={setActiveItem} />
-          <PortraitVideoTrack items={signaturePortrait} onSelect={setActiveItem} />
-        </div>
+        <SignatureGallery
+          landscape={signatureLandscape}
+          portrait={signaturePortrait}
+          onSelect={setActiveItem}
+        />
       </div>
 
       <VideoModal item={activeItem} onClose={() => setActiveItem(null)} />

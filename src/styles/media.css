@@ -10,7 +10,7 @@
   /* Hover zoom via CSS transform — no JS, no layout thrash.
      The containing track/gallery overflows hidden so out-of-bounds zoom is clipped cleanly.
      transition matched to the gallery hover transitions for a consistent feel. */
-  transition: transform 0.45s cubic-bezier(0.25, 0.1, 0.1, 1), border-color 0.3s;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.32s ease;
 }
 /* Archive items get hover zoom without shifting their siblings */
 .arc-video:hover .media { transform: scale(1.045); border-color: rgba(255, 255, 255, 0.18); }

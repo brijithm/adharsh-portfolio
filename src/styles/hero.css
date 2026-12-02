@@ -28,6 +28,21 @@ body { padding-bottom: var(--wprog-h); }
   overflow: hidden;
 }
 
+.hero.is-entering .hero__navbar-wrap,
+.hero.is-entering .hero__workspace {
+  filter: blur(14px) brightness(0.86);
+  opacity: 0.88;
+}
+
+.hero.is-revealed .hero__navbar-wrap,
+.hero.is-revealed .hero__workspace {
+  filter: blur(0px) brightness(1);
+  opacity: 1;
+  transition:
+    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 /* ==========================================================================
    1. WIDE HORIZONTAL NAVBAR (.hnav) — matches Reference 1 exactly
    ========================================================================== */

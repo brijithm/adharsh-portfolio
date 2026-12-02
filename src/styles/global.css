@@ -11,9 +11,13 @@ body {
 }
 
 .section {
-  min-height: 100vh;
-  padding: var(--space-6) var(--page-pad);
+  min-height: auto;
+  padding: clamp(52px, 6vw, 84px) var(--page-pad);
   border-top: 1px solid #1f1f1f;
+}
+
+.hero.section {
+  min-height: 100vh;
 }
 
 .section__label {
@@ -24,12 +28,152 @@ body {
   color: var(--text-2);
 }
 
+:root {
+  --mrev-y: 28px;
+  --mrev-card-y: 34px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+  :root {
+    --mrev-y: 12px;
+    --mrev-card-y: 14px;
   }
+}
+
+/* ── Translucent frosted-glass pixel entrance ── */
+.pixel-glass {
+  position: fixed;
+  inset: 0;
+  z-index: 949;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 42%, rgba(28, 84, 109, 0.08), rgba(4, 7, 10, 0.24));
+  backdrop-filter: blur(18px) saturate(1.16);
+  -webkit-backdrop-filter: blur(18px) saturate(1.16);
+  opacity: 1;
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pixel-glass.is-clearing {
+  opacity: 0;
+}
+
+.pixel-intro {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 950;
+  pointer-events: none;
+}
+
+/* ── Repeatable website-wide scroll & card reveal utilities ── */
+.mrev {
+  opacity: 0;
+  transform: translate3d(0, var(--mrev-y), 0);
+  transition: opacity 0.14s linear, transform 0.14s linear;
+}
+
+.mrev.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--mrev-delay, 0ms),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--mrev-delay, 0ms);
+}
+
+.mrev--card {
+  opacity: 0;
+  transform: translate3d(0, var(--mrev-card-y), 0) scale(0.95);
+  transition: opacity 0.14s linear, transform 0.14s linear;
+}
+
+.mrev--card.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--mrev-delay, 0ms),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--mrev-delay, 0ms);
+}
+
+/* Subtle media unmasking without distorting or conflicting with card hover scales */
+.mrev--card .media > video,
+.mrev--card .media > img,
+.mrev--card .media > .media__art,
+.mrev--card .idcard__art {
+  clip-path: inset(8% 0 0 0 round 10px);
+  opacity: 0.7;
+  transition: clip-path 0.14s linear, opacity 0.14s linear;
+}
+
+.mrev--card.is-in .media > video,
+.mrev--card.is-in .media > img,
+.mrev--card.is-in .media > .media__art,
+.mrev--card.is-in .idcard__art {
+  clip-path: inset(0 0 0 0 round 10px);
+  opacity: 1;
+  transition:
+    clip-path 0.84s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--mrev-delay, 0ms) + 70ms),
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--mrev-delay, 0ms) + 70ms);
+}
+
+/* ── Modern terminal-inspired typing reveal & minimal cursor ── */
+.trev {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+
+.trev__sizer {
+  visibility: hidden;
+  white-space: inherit;
+}
+
+.trev__live-wrap {
+  position: absolute;
+  inset: 0;
+  white-space: inherit;
+}
+
+.trev__live {
+  white-space: inherit;
+}
+
+.trev__cursor {
+  display: inline-block;
+  width: 2px;
+  height: 0.88em;
+  margin-left: 3px;
+  vertical-align: -0.08em;
+  border-radius: 1px;
+  background: currentColor;
+  box-shadow: 0 0 8px rgba(37, 113, 147, 0.55);
+  opacity: 0;
+}
+
+.trev__cursor.is-shown {
+  opacity: 0.92;
+  animation: trev-blink 0.82s steps(2, start) infinite;
+}
+
+.trev__cursor.is-shown.is-active {
+  animation: none;
+  opacity: 0.95;
+}
+
+.trev__cursor.is-shown.is-settling {
+  animation: trev-blink 0.65s steps(2, start) infinite;
+  transition: opacity 0.28s ease 0.22s;
+  opacity: 0;
+}
+
+@keyframes trev-blink {
+  0%, 49% { opacity: 0.92; }
+  50%, 100% { opacity: 0; }
+}
+
+.trev--done {
+  display: inline;
 }
 
 .panel {

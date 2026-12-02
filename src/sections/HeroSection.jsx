@@ -16,12 +16,12 @@ const NavBar = memo(function NavBar() {
 
 // Layout follows the reference: the big monitor and the timeline/identity stack share the top row;
 // the media bin and the opening card share the bottom row (the opening card reaches under the monitor).
-export default function HeroSection() {
+export default function HeroSection({ introReady = true }) {
   const workspaceRef = useRef(null);
 
   return (
     <div className="hero-runway" style={{ height: `${100 + EDITOR_CONFIG.heroRunwayVh}vh` }}>
-      <section id="hero" className="hero">
+      <section id="hero" className={`hero${introReady ? ' is-revealed' : ' is-entering'}`}>
         <div className="hero__navbar-wrap">
           <NavBar />
         </div>
@@ -32,12 +32,12 @@ export default function HeroSection() {
           <div className="hero__cell hero__cell--side">
             <div className="hero__side-stack">
               <HeroTimelineEditor />
-              <HeroEditorInfo part="identity" />
+              <HeroEditorInfo part="identity" introReady={introReady} />
             </div>
           </div>
 
           <div className="hero__cell hero__cell--media"><HeroMediaLibrary /></div>
-          <div className="hero__cell hero__cell--opening"><HeroEditorInfo part="opening" /></div>
+          <div className="hero__cell hero__cell--opening"><HeroEditorInfo part="opening" introReady={introReady} /></div>
 
           <HeroAutonomousCursor containerRef={workspaceRef} />
         </div>

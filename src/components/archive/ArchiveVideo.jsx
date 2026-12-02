@@ -1,7 +1,8 @@
 import MediaSlot from '../MediaSlot.jsx';
+import { RevealBlock } from '../MotionText.jsx';
 import { useArchiveStats, toggleArchiveLike } from '../../lib/archiveStore.js';
 
-export default function ArchiveVideo({ item, onSelect }) {
+export default function ArchiveVideo({ item, onSelect, delayMs = 0 }) {
   const stats = useArchiveStats(item.id);
 
   const handleLike = (e) => {
@@ -10,7 +11,7 @@ export default function ArchiveVideo({ item, onSelect }) {
   };
 
   return (
-    <div className="arc-video" data-aspect={item.aspect}>
+    <RevealBlock variant="card" className="arc-video" data-aspect={item.aspect} delayMs={delayMs}>
       <MediaSlot item={item} onClick={() => onSelect?.(item)} />
       <div className="arc-video__stats">
         <div className="arc-video__views" title={`${stats.views.toLocaleString()} views`}>
@@ -42,6 +43,6 @@ export default function ArchiveVideo({ item, onSelect }) {
           <span>{stats.likes >= 1000 ? `${(stats.likes / 1000).toFixed(1)}k` : stats.likes}</span>
         </button>
       </div>
-    </div>
+    </RevealBlock>
   );
 }

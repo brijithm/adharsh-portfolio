@@ -1,17 +1,24 @@
 import { fmt } from '../../lib/time.js';
+import { RevealBlock, TypedText } from '../MotionText.jsx';
 
-// Left tall panel. Shows the active clip's details (static: first clip for now).
+// Left tall panel. Shows the active clip's details.
 export default function SignatureDescription({ item }) {
   return (
-    <aside className="panel sig-desc" aria-live="polite">
-      <span className="section__label">Project details</span>
-      <h3 className="sig-desc__title">{item.title}</h3>
-      <p className="sig-desc__text">{item.description}</p>
+    <RevealBlock as="aside" variant="card" className="panel sig-desc" delayMs={40} aria-live="polite">
+      <RevealBlock as="span" className="section__label" delayMs={80}>
+        Highlight details
+      </RevealBlock>
+      <h3 className="sig-desc__title">
+        <TypedText text={item.title} cps={26} delayMs={140} />
+      </h3>
+      <RevealBlock as="p" className="sig-desc__text" delayMs={210}>
+        {item.description}
+      </RevealBlock>
       <dl className="sig-desc__meta">
-        <div><dt>Type</dt><dd>{item.category}</dd></div>
-        <div><dt>Format</dt><dd>{item.aspect}</dd></div>
-        <div><dt>Duration</dt><dd>{fmt(item.duration)}</dd></div>
+        <RevealBlock delayMs={250}><dt>Type</dt><dd>{item.category}</dd></RevealBlock>
+        <RevealBlock delayMs={300}><dt>Format</dt><dd>{item.aspect}</dd></RevealBlock>
+        <RevealBlock delayMs={350}><dt>Duration</dt><dd>{fmt(item.duration)}</dd></RevealBlock>
       </dl>
-    </aside>
+    </RevealBlock>
   );
 }

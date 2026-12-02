@@ -12,13 +12,20 @@ const hosted = (key) => {
 };
 
 // Exact five portfolio skill categories aligned with Works/ curated assets.
+// NOTE: `capabilities[].level` percentages are SUGGESTED EDITABLE BASELINES (0-100) awaiting owner confirmation.
 export const SKILL_CATEGORIES = [
   {
     id: 'ai-videos',
     name: 'AI Videos',
-    tagline: 'Generative visuals woven seamlessly into real narrative edits.',
+    editorialLabel: 'DIGITAL CREATIVITY · AI WORKFLOWS',
+    tagline: 'Exploring emerging tools and AI-powered workflows for visual storytelling.',
     description:
-      'Blending AI-assisted visual synthesis with live-action pacing, consistent color grading, and atmospheric sound design so synthetic frames feel cinematic and grounded.',
+      'Blending AI-assisted creative workflows with live-action pacing, consistent color grading, and atmospheric sound design to expand visual storytelling possibilities.',
+    capabilities: [
+      { name: 'AI-Powered Workflows', level: 88, note: 'Prompt-to-cut synthesis & visual experimentation' },
+      { name: 'Visual Continuity & Color Grading', level: 90, note: 'Consistent mood across hybrid footage' },
+      { name: 'Atmospheric Sound Design', level: 85, note: 'Spatial risers & editorial ambience' },
+    ],
     landscape: [
       {
         id: 'sk-ai-l1',
@@ -36,9 +43,15 @@ export const SKILL_CATEGORIES = [
   {
     id: 'commercial-reels',
     name: 'Commercial Reels',
-    tagline: 'Conversion-focused brand films & vertical ad edits.',
+    editorialLabel: 'CREATIVE DIRECTION · BRANDING',
+    tagline: 'Brand-focused visual storytelling and digital marketing edits.',
     description:
-      'High-impact commercial storytelling across both 16:9 widescreen masters and 9:16 vertical ad formats built for strong visual hooks and brand polish.',
+      'Combining creative direction, visual communication, and strategic pacing across widescreen 16:9 masters and 9:16 vertical campaigns built to capture attention and express brand personality.',
+    capabilities: [
+      { name: 'Brand Development & Direction', level: 92, note: 'Visual positioning & narrative cohesion' },
+      { name: 'Digital Marketing Pacing', level: 90, note: 'Hook retention across 16:9 & 9:16 spots' },
+      { name: 'Cinema Luminance & Beat Sync', level: 88, note: 'Commercial polish & audio-driven cuts' },
+    ],
     landscape: [
       {
         id: 'sk-comm-l1',
@@ -116,13 +129,13 @@ export const SKILL_CATEGORIES = [
       },
       {
         id: 'sk-comm-p4',
-        title: 'Sample 10 4K',
+        title: 'Campaign Showcase 4K',
         category: 'Commercial Reels',
         aspect: '9:16',
         duration: 43,
         ...hosted('comm-sample-10.mp4'),
         description:
-          '4K vertical spot built around clean negative space and bold commercial framing.',
+          '4K vertical brand spot built around clean negative space and purposeful commercial framing.',
       },
       {
         id: 'sk-comm-p5',
@@ -139,9 +152,15 @@ export const SKILL_CATEGORIES = [
   {
     id: 'content-creation',
     name: 'Content Creation',
-    tagline: 'Retention-engineered social stories, podcasts & creator cuts.',
+    editorialLabel: 'BRAND & CONTENT CREATION',
+    tagline: 'Engaging visual content, creator edits, and audience-first storytelling.',
     description:
-      'Creator and retail short-form edits designed around conversational tempo, engaging visual pacing, and platform-native framing.',
+      'Developing engaging digital content designed around conversational cadence, purposeful pacing, and platform-native framing that connects brands and creators with audiences.',
+    capabilities: [
+      { name: 'Audience-First Storytelling', level: 93, note: 'Conversational pacing & relatable flow' },
+      { name: 'Platform-Native Framing (9:16)', level: 95, note: 'Mobile-first composition & hook design' },
+      { name: 'Dialogue Clarity & Audio Mix', level: 89, note: 'Crisp vocal foreground & rhythm balancing' },
+    ],
     landscape: [],
     portrait: [
       {
@@ -199,9 +218,15 @@ export const SKILL_CATEGORIES = [
   {
     id: 'montage-reels',
     name: 'Montage Reels',
-    tagline: 'Beat-driven speed ramps, event energy & atmospheric flow.',
+    editorialLabel: 'EDITING & POST-PRODUCTION',
+    tagline: 'Rhythm-driven visual storytelling combining pacing, transitions, and energy.',
     description:
-      'Pure visual momentum: velocity curves, optical flow transitions, and percussive sound design cut frame-by-frame to music.',
+      'Transforming raw footage into engaging momentum through velocity curves, fluid transitions, and sound-synced editorial pacing.',
+    capabilities: [
+      { name: 'Velocity Ramping & Rhythm', level: 94, note: 'Speed curves tailored to musical phrasing' },
+      { name: 'Match-Cut & Whip Transitions', level: 92, note: 'Seamless movement between scene peaks' },
+      { name: 'Foley & Sound-Synced Pacing', level: 88, note: 'Impact hits, crowd energy & transitions' },
+    ],
     landscape: [],
     portrait: [
       {
@@ -216,13 +241,13 @@ export const SKILL_CATEGORIES = [
       },
       {
         id: 'sk-mon-p2',
-        title: 'Final Teaser',
+        title: 'Event Momentum Teaser',
         category: 'Montage Reels',
         aspect: '9:16',
         duration: 19,
         ...hosted('montage-teaser.mp4'),
         description:
-          'Compact vertical hype cut accelerating smoothly through high-contrast event moments.',
+          'Compact vertical teaser edit accelerating smoothly through high-contrast event moments.',
       },
       {
         id: 'sk-mon-p3',
@@ -249,30 +274,36 @@ export const SKILL_CATEGORIES = [
   {
     id: 'motion-graphics',
     name: 'Motion Graphics',
-    tagline: 'Custom keyframed typography, UI animations & VFX polish.',
+    editorialLabel: 'MOTION & ANIMATION',
+    tagline: 'Dynamic graphic compositions, typography, and layered visual movement.',
     description:
-      'After Effects compositing, custom easing curves, tracked callouts, and layered visual graphics built to amplify clarity and visual style.',
+      'Enhancing visual storytelling through animated elements, custom easing curves, tracked callouts, and layered graphic compositions that amplify message clarity.',
+    capabilities: [
+      { name: 'Keyframe Easing & Animation', level: 87, note: 'Bespoke motion curves & visual rhythm' },
+      { name: 'Kinetic Typography', level: 89, note: 'Voice-synced callouts & message hierarchy' },
+      { name: 'Layered Motion Compositing', level: 85, note: 'Depth blur, vector cues & integrated frames' },
+    ],
     landscape: [],
     portrait: [
       {
         id: 'sk-mg-p1',
-        title: 'After Effects Cut 01',
+        title: 'Motion Typography Cut',
         category: 'Motion Graphics',
         aspect: '9:16',
         duration: 41,
         ...hosted('mg-ae-cut1.mp4'),
         description:
-          'Graph-editor-tuned typography and graphic overlays synchronized cleanly with voice and beat accents.',
+          'Keyframe-tuned typography and graphic overlays synchronized cleanly with voice and rhythm.',
       },
       {
         id: 'sk-mg-p2',
-        title: 'Final Upload Mograph',
+        title: 'Layered Composite Sequence',
         category: 'Motion Graphics',
         aspect: '9:16',
         duration: 22,
         ...hosted('mg-final-upload.mp4'),
         description:
-          'Crisp motion compositing sequence pairing subtle depth blur with sharp vector motion cues.',
+          'Motion compositing sequence pairing subtle depth blur with clean vector motion cues.',
       },
     ],
   },
