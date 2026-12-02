@@ -6,3 +6,4 @@ Works/
 .env.local
 .env.*.local
 .DS_Store
+Works_Compressed/
