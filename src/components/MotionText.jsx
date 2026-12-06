@@ -1,16 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 /**
- * Repeatable viewport observer with dual-zone hysteresis:
- * - Enters cleanly when at least ~6% inside viewport (`rootMargin: '0px 0px -6% 0px'`).
- * - Resets only once cleanly outside the viewport by > 36px (`rootMargin: '36px 0px 36px 0px'`),
- *   preventing flicker near edges or oscillation from tiny scroll movements.
+ * One-time viewport observer: triggers once when the element enters the viewport
+ * and disconnects cleanly so elements never replay on scroll up or re-entry.
  */
 export function useInViewOnce(ref, { threshold = 0.08, ready = true } = {}) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!ready) return undefined;
+    if (!ready || visible) return undefined;
 
     const el = ref.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
@@ -20,7 +18,7 @@ export function useInViewOnce(ref, { threshold = 0.08, ready = true } = {}) {
 
     let raf1 = 0;
     let raf2 = 0;
-    let isCurrentlyShown = false;
+    let triggered = false;
 
     const clearPending = () => {
       if (raf1) {
@@ -34,61 +32,44 @@ export function useInViewOnce(ref, { threshold = 0.08, ready = true } = {}) {
     };
 
     const show = () => {
-      if (isCurrentlyShown) return;
-      isCurrentlyShown = true;
+      if (triggered) return;
+      triggered = true;
       clearPending();
       raf1 = requestAnimationFrame(() => {
         raf2 = requestAnimationFrame(() => setVisible(true));
       });
     };
 
-    const hide = () => {
-      if (!isCurrentlyShown) return;
-      isCurrentlyShown = false;
-      clearPending();
-      setVisible(false);
-    };
-
     // Initial in-viewport reveal deferred by 2 rAF frames so initial opacity: 0 paints first
     const r = el.getBoundingClientRect();
     if (r.top < window.innerHeight * 0.94 && r.bottom > -20) {
       show();
+      return () => clearPending();
     }
 
-    const enterObserver = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           show();
+          observer.disconnect();
         }
       },
       { threshold, rootMargin: '0px 0px -6% 0px' }
     );
 
-    const exitObserver = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[entries.length - 1];
-        if (entry && !entry.isIntersecting) {
-          hide();
-        }
-      },
-      { threshold: 0, rootMargin: '36px 0px 36px 0px' }
-    );
-
-    enterObserver.observe(el);
-    exitObserver.observe(el);
+    observer.observe(el);
 
     return () => {
       clearPending();
-      enterObserver.disconnect();
-      exitObserver.disconnect();
+      observer.disconnect();
     };
-  }, [ref, threshold, ready]);
+  }, [ref, threshold, ready, visible]);
 
   return visible;
 }
 
 /**
- * Repeatable staggered scroll reveal.
+ * One-time staggered scroll reveal.
  * Variants:
  *  - 'text' (default): 28px upward glide + smooth opacity reveal
  *  - 'card': 34px upward glide + subtle scale(0.95 -> 1) + opacity + inner media unmasking
@@ -159,8 +140,7 @@ function buildTerminalSchedule(str, cps) {
 }
 
 /**
- * Terminal-inspired typing animation that replays cleanly when the element
- * leaves the viewport and re-enters on scroll up/down.
+ * Terminal-inspired typing animation that triggers once when entering the viewport.
  */
 export function TypedText({
   text = '',
@@ -174,13 +154,6 @@ export function TypedText({
   const cursorRef = useRef(null);
   const visible = useInViewOnce(hostRef, { ready });
   const [done, setDone] = useState(() => !text);
-
-  // Reset silently while off-screen so re-entering replays typing cleanly
-  useEffect(() => {
-    if (!visible && done && text) {
-      setDone(false);
-    }
-  }, [visible, done, text]);
 
   useLayoutEffect(() => {
     const str = String(text ?? '');

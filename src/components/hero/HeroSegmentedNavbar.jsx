@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { id: 'signature-cuts', label: 'HIGHLIGHTS', sectionIndex: 1 },
   { id: 'clip-archive',   label: 'ARCHIVE',    sectionIndex: 2 },
   { id: 'the-editor',     label: 'EDITOR',     sectionIndex: 3 },
-  { id: 'skills',         label: 'ARSENAL',    sectionIndex: 4 },
+  { id: 'skills',         label: 'RECENT WORKS', sectionIndex: 4 },
   { id: 'contact',        label: 'CONTACT',    sectionIndex: 5 },
 ];
 

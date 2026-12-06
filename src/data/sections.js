@@ -5,6 +5,6 @@ export const SECTIONS = [
   { id: 'signature-cuts', label: 'Highlights', short: 'Highlights', heading: 'Signature Edit', weight: 1 },
   { id: 'clip-archive', label: 'Clip Archive', short: 'Archive', heading: 'Clip Archive', weight: 1 },
   { id: 'the-editor', label: 'The Editor', short: 'Editor', heading: 'The Editor', weight: 1 },
-  { id: 'skills', label: 'Creative Arsenal', short: 'Arsenal', heading: 'Creative Arsenal', weight: 1 },
+  { id: 'skills', label: 'Recent Works', short: 'Recent Works', heading: 'Recent Works', weight: 1 },
   { id: 'contact', label: 'Contact', short: 'Contact', heading: 'Contact', weight: 1 },
 ];
